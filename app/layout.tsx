@@ -34,7 +34,8 @@ export const metadata: Metadata = {
     "Experience premium Goa with exclusive membership access to curated stays, dining, nightlife, travel, and luxury privileges.",
   generator: "v0.app",
   verification: {
-    google: "cKmc-hEP2MYewTKPZrkffCK2SivxCjr_28ATvxWHDEc",
+    google: ["cKmc-hEP2MYewTKPZrkffCK2SivxCjr_28ATvxWHDEc",
+      "VXomyzGjAjmG3geQYg9wA2-s--4AErzk1WWCzAUIvgU"],
   },
 };
 
