@@ -284,10 +284,7 @@ export function Experiences() {
     {
       key: "beach",
       video: "/images/couple.mp4",
-
-      // Change this image filename to your actual image filename.
       image: "/images/hero-beach.jpg",
-
       subtitle: t("experiences.items.beach.subtitle"),
       title: t("experiences.items.beach.title"),
       description: t("experiences.items.beach.description"),
@@ -295,10 +292,7 @@ export function Experiences() {
     {
       key: "nightlife",
       video: "/images/dining.mp4",
-
-      // Change this image filename to your actual image filename.
       image: "/images/nightlife.jpg",
-
       subtitle: t("experiences.items.nightlife.subtitle"),
       title: t("experiences.items.nightlife.title"),
       description: t("experiences.items.nightlife.description"),
@@ -306,10 +300,7 @@ export function Experiences() {
     {
       key: "casino",
       video: "/images/game.mp4",
-
-      // Change this image filename to your actual image filename.
       image: "/images/casino.jpg",
-
       subtitle: t("experiences.items.casino.subtitle"),
       title: t("experiences.items.casino.title"),
       description: t("experiences.items.casino.description"),
@@ -317,10 +308,7 @@ export function Experiences() {
     {
       key: "yacht",
       video: "/images/ship.mp4",
-
-      // Change this image filename to your actual image filename.
       image: "/images/yacht.jpg",
-
       subtitle: t("experiences.items.yacht.subtitle"),
       title: t("experiences.items.yacht.title"),
       description: t("experiences.items.yacht.description"),
@@ -328,10 +316,7 @@ export function Experiences() {
     {
       key: "parasailing",
       video: "/images/parasute_ship.mp4",
-
-      // Change this image filename to your actual image filename.
       image: "/images/parasailing.png",
-
       subtitle: t("experiences.items.parasailing.subtitle"),
       title: t("experiences.items.parasailing.title"),
       description: t("experiences.items.parasailing.description"),
@@ -339,10 +324,7 @@ export function Experiences() {
     {
       key: "scuba",
       video: "/images/under_sea.mp4",
-
-      // Change this image filename to your actual image filename.
       image: "/images/scuba.png",
-
       subtitle: t("experiences.items.scuba.subtitle"),
       title: t("experiences.items.scuba.title"),
       description: t("experiences.items.scuba.description"),
@@ -350,10 +332,7 @@ export function Experiences() {
     {
       key: "scooter",
       video: "/images/scuba_diving.mp4",
-
-      // Change this image filename to your actual image filename.
       image: "/images/scooter.png",
-
       subtitle: t("experiences.items.scooter.subtitle"),
       title: t("experiences.items.scooter.title"),
       description: t("experiences.items.scooter.description"),
@@ -640,7 +619,9 @@ export function Experiences() {
                     backfaceVisibility: "hidden",
                     WebkitBackfaceVisibility: "hidden",
                     willChange: "transform, opacity",
-                  }}
+                    // Glass floor reflection effect via mask gradient
+WebkitBoxReflect:
+  "below 0px linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.15) 25%, transparent 65%)",                  }}
                   onClick={() => {
                     if (!isActive) {
                       setCurrentIndex(index);
