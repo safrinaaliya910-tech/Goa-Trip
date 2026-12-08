@@ -15,6 +15,8 @@ import { useRouter } from "next/navigation";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { useTranslation } from "@/components/providers";
+import { PhoneInput } from "@/components/phone-input";
+import { isValidPhoneNumber } from "libphonenumber-js/max";
 import {
   Check,
   Crown,
@@ -459,7 +461,7 @@ export default function MembershipPage() {
     firstName.trim() !== "" &&
     lastName.trim() !== "" &&
     customerEmail.trim() !== "" &&
-    customerPhone.trim() !== "" &&
+    isValidPhoneNumber(customerPhone) &&
     customerAddress.trim() !== "" &&
     customerCity.trim() !== "";
 
@@ -1057,20 +1059,11 @@ export default function MembershipPage() {
                           <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
                             {t("membership.checkout.form.phone")}
                           </label>
-                          <input
-                            ref={phoneRef}
-                            type="tel"
+                          <PhoneInput
+                            inputRef={phoneRef}
                             value={customerPhone}
-                            onChange={(e) => setCustomerPhone(e.target.value.replace(/\D/g, ""))}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                e.preventDefault();
-                                addressRef.current?.focus();
-                              }
-                            }}
-                            placeholder="Enter your phone number"
-                            autoComplete="tel"
-                            className="w-full border border-border bg-background px-4 py-3 font-[Arial,sans-serif] text-sm text-foreground outline-none transition focus:border-primary placeholder:font-normal placeholder:tracking-normal"
+                            onChange={setCustomerPhone}
+                            onEnter={() => addressRef.current?.focus()}
                           />
                         </div>
                         <div>

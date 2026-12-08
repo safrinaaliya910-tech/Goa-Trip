@@ -1,21 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function SplashScreen() {
   const [isVisible, setIsVisible] = useState(true);
-  const [isMounted, setIsMounted] = useState(false);
+  const [alreadySeen, setAlreadySeen] = useState(false);
+
+  // Runs before the browser repaints: remove the splash at once for returning visitors
+  useLayoutEffect(() => {
+    if (sessionStorage.getItem("hasSeenSplash")) {
+      setAlreadySeen(true);
+    }
+  }, []);
 
   useEffect(() => {
-    setIsMounted(true);
-    
     // Check if the user has already seen the splash screen in this session
     const hasSeenSplash = sessionStorage.getItem("hasSeenSplash");
-    if (hasSeenSplash) {
-      setIsVisible(false);
-    } else {
+    if (!hasSeenSplash) {
       // Prevent scrolling while splash screen is active
       document.body.style.overflow = "hidden";
       
@@ -34,8 +37,8 @@ export function SplashScreen() {
     }
   }, []);
 
-  // Prevent hydration flash by waiting until the component is mounted
-  if (!isMounted) return null;
+  // The splash is part of the server-rendered page, so the website never shows before it
+  if (alreadySeen) return null;
 
   return (
     <AnimatePresence>
