@@ -29,13 +29,28 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "GOA MOMENTS | Luxury Lifestyle Membership",
+  metadataBase: new URL("https://www.goamoments.com"),
+  title: {
+    default: "Goa Moments | Luxury Membership & Exclusive Hotel, Dining Offers in Goa",
+    template: "%s | Goa Moments",
+  },
   description:
-    "Experience premium Goa with exclusive membership access to curated stays, dining, nightlife, travel, and luxury privileges.",
-  generator: "v0.app",
+    "Join Goa Moments for exclusive access to luxury hotels, resorts, dining, nightlife and experiences in Goa. Explore membership benefits and plans.",
+  
+  openGraph: {
+    type: "website",
+    url: "https://www.goamoments.com",
+    siteName: "Goa Moments",
+    title: "Goa Moments | Luxury Membership in Goa",
+    description:
+      "Exclusive membership access to curated stays, dining and experiences in Goa.",
+    images: ["/images/about-hero.jpg"],
+  },
   verification: {
-    google: ["cKmc-hEP2MYewTKPZrkffCK2SivxCjr_28ATvxWHDEc",
-      "VXomyzGjAjmG3geQYg9wA2-s--4AErzk1WWCzAUIvgU"],
+    google: [
+      "cKmc-hEP2MYewTKPZrkffCK2SivxCjr_28ATvxWHDEc",
+      "VXomyzGjAjmG3geQYg9wA2-s--4AErzk1WWCzAUIvgU",
+    ],
   },
 };
 

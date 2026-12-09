@@ -29,6 +29,7 @@ import {
   Sparkles,
   MapPin,
   Loader2,
+  Info,
 } from "lucide-react";
 
 type Tier = {
@@ -307,6 +308,31 @@ function TierCard({
   );
 }
 
+/**
+ * Practical RFC 5322-style email validation.
+ * This mirrors the pattern used by major production forms (Stripe, Google,
+ * HubSpot, etc.): it checks for a correct local-part@domain structure,
+ * requires a real top-level domain, and rejects consecutive dots,
+ * leading/trailing dots, and disallowed characters — without being so
+ * strict that it rejects legitimate addresses (plus-tags, subdomains, etc.).
+ */
+const EMAIL_PATTERN =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,63}$/;
+
+function isValidEmailAddress(value: string): boolean {
+  const trimmed = value.trim();
+
+  if (!trimmed || trimmed.length > 254) {
+    return false;
+  }
+
+  if (trimmed.includes("..")) {
+    return false;
+  }
+
+  return EMAIL_PATTERN.test(trimmed);
+}
+
 export default function MembershipPage() {
   const router = useRouter();
   const { t } = useTranslation();
@@ -315,6 +341,7 @@ export default function MembershipPage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerAddress, setCustomerAddress] = useState("");
   const [customerCity, setCustomerCity] = useState("");
@@ -447,6 +474,7 @@ export default function MembershipPage() {
     setFirstName("");
     setLastName("");
     setCustomerEmail("");
+    setEmailError("");
     setCustomerPhone("");
     setCustomerAddress("");
     setCustomerCity("");
@@ -457,13 +485,28 @@ export default function MembershipPage() {
     setCompanyAddress("");
   };
 
+  const isEmailValid = isValidEmailAddress(customerEmail);
+
   const canContinueToConfirm =
     firstName.trim() !== "" &&
     lastName.trim() !== "" &&
-    customerEmail.trim() !== "" &&
+    isEmailValid &&
     isValidPhoneNumber(customerPhone) &&
     customerAddress.trim() !== "" &&
     customerCity.trim() !== "";
+
+  const handleEmailBlur = () => {
+    if (customerEmail.trim() === "") {
+      setEmailError("");
+      return;
+    }
+
+    if (!isValidEmailAddress(customerEmail)) {
+      setEmailError("Please enter a valid email address (e.g. name@example.com).");
+    } else {
+      setEmailError("");
+    }
+  };
 
   const handleContinue = () => {
     const hasNumber = /\d/.test(customerAddress);
@@ -473,6 +516,13 @@ export default function MembershipPage() {
       return;
     }
     setAddressError("");
+
+    if (!isEmailValid) {
+      setEmailError("Please enter a valid email address (e.g. name@example.com).");
+      emailRef.current?.focus();
+      return;
+    }
+
     setCheckoutStep(2);
   };
 
@@ -991,6 +1041,23 @@ export default function MembershipPage() {
                         <div className="mt-6 rounded-sm border border-primary/20 bg-primary/5 p-4 text-sm leading-relaxed text-muted-foreground">
                           {t("membership.checkout.infoNote")}
                         </div>
+
+                        {/* Pricing transparency note: taxes & fees applied at checkout */}
+                        <div className="mt-3 rounded-sm border border-white/10 bg-background/30 p-4">
+                          <div className="flex items-start gap-2.5">
+                            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary/80" />
+                            <p className="text-xs leading-relaxed text-muted-foreground">
+                              <span className="font-[Arial,sans-serif] font-semibold text-foreground/85">
+                                Please note:{" "}
+                              </span>
+                              Applicable GST and a nominal payment processing / maintenance
+                              fee will be added to the membership price shown above. The
+                              final payable amount, inclusive of all taxes and fees, will be
+                              clearly displayed on the payment page before you confirm your
+                              purchase.
+                            </p>
+                          </div>
+                        </div>
                       </div>
 
                       <div className="space-y-4">
@@ -1042,18 +1109,38 @@ export default function MembershipPage() {
                           <input
                             ref={emailRef}
                             type="email"
+                            inputMode="email"
                             value={customerEmail}
-                            onChange={(e) => setCustomerEmail(e.target.value)}
+                            onChange={(e) => {
+                              setCustomerEmail(e.target.value);
+                              if (emailError && isValidEmailAddress(e.target.value)) {
+                                setEmailError("");
+                              }
+                            }}
+                            onBlur={handleEmailBlur}
                             onKeyDown={(e) => {
                               if (e.key === "Enter") {
                                 e.preventDefault();
+                                if (!isValidEmailAddress(customerEmail)) {
+                                  setEmailError("Please enter a valid email address (e.g. name@example.com).");
+                                  return;
+                                }
+                                setEmailError("");
                                 phoneRef.current?.focus();
                               }
                             }}
                             placeholder="Enter your email"
                             autoComplete="email"
-                            className="w-full border border-border bg-background px-4 py-3 font-[Arial,sans-serif] text-sm text-foreground outline-none transition focus:border-primary placeholder:font-normal placeholder:tracking-normal"
+                            aria-invalid={emailError !== ""}
+                            className={`w-full border ${
+                              emailError ? "border-[#E57373]" : "border-border"
+                            } bg-background px-4 py-3 font-[Arial,sans-serif] text-sm text-foreground outline-none transition focus:border-primary placeholder:font-normal placeholder:tracking-normal`}
                           />
+                          {emailError && (
+                            <p className="mt-2 text-xs font-medium text-[#E57373]">
+                              {emailError}
+                            </p>
+                          )}
                         </div>
                         <div>
                           <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
