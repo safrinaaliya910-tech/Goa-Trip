@@ -4,6 +4,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { Suspense } from "react";
 import {
   User,
   Mail,
@@ -15,7 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-export default function ProfilePage() {
+function ProfilePageContent() {
   const router = useRouter();
   const params = useSearchParams();
 
@@ -204,5 +205,12 @@ export default function ProfilePage() {
 
       <Footer />
     </main>
+  );
+}
+export default function ProfilePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <ProfilePageContent />
+    </Suspense>
   );
 }

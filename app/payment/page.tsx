@@ -4,6 +4,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { Suspense } from "react";
 import {
   Landmark,
   Wallet,
@@ -22,7 +23,7 @@ declare global {
 
 type Method = "razorpay" | "paypal";
 
-export default function PaymentPage() {
+function PaymentPageContent() {
   const router = useRouter();
   const params = useSearchParams();
   const [method, setMethod] = useState<Method>("razorpay");
@@ -373,5 +374,12 @@ export default function PaymentPage() {
       </section>
       <Footer />
     </main>
+  );
+}
+export default function PaymentPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <PaymentPageContent />
+    </Suspense>
   );
 }

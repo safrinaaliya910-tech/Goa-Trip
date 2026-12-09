@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { useTranslation } from "@/components/providers";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Suspense } from "react";
 import {
   Phone,
   Mail,
@@ -26,7 +27,7 @@ const supportPhone = "+91 98765 43210";
 const supportEmail = "support@goamoments.com";
 const conciergeEmail = "concierge@goamoments.com";
 
-export default function DashboardPage() {
+function DashboardContent() {
   const params = useSearchParams();
   const { t } = useTranslation();
 
@@ -368,5 +369,12 @@ export default function DashboardPage() {
 
       <Footer />
     </main>
+  );
+}
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <DashboardContent />
+    </Suspense>
   );
 }

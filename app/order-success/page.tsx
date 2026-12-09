@@ -7,8 +7,9 @@ import { Footer } from "@/components/footer";
 import Image from "next/image";
 import { CheckCircle2, ShieldCheck, Sparkles, AlertCircle } from "lucide-react";
 import QRCode from "qrcode";
+import { Suspense } from "react";
 
-export default function OrderSuccessPage() {
+function OrderSuccessContent() {
   const searchParams = useSearchParams();
   const membershipId = searchParams.get("membershipId") || "GM-XXX-000000";
   const plan = searchParams.get("plan") || "Platinum";
@@ -436,5 +437,12 @@ export default function OrderSuccessPage() {
       </section>
       <Footer />
     </main>
+  );
+}
+export default function OrderSuccessPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      < OrderSuccessContent/>
+    </Suspense>
   );
 }
