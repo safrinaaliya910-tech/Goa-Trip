@@ -403,6 +403,21 @@ export default function MembershipActivitiesPage() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#030303] text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 opacity-[0.22]"
@@ -950,7 +965,7 @@ export default function MembershipActivitiesPage() {
       </section>
 
       {/* FAQ — sticky editorial layout */}
-      <section className="relative px-5 py-20 sm:px-7 lg:px-10 lg:py-24">
+      <section id="faq" className="relative px-5 py-20 sm:px-7 lg:px-10 lg:py-24">
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
@@ -981,6 +996,8 @@ export default function MembershipActivitiesPage() {
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${index}`}
                     className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
                   >
                     <div className="flex min-w-0 items-center gap-4">
@@ -1005,6 +1022,7 @@ export default function MembershipActivitiesPage() {
                   </button>
 
                   <motion.div
+                    id={`faq-panel-${index}`}
                     initial={false}
                     animate={{
                       height: isOpen ? "auto" : 0,
