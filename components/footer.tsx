@@ -310,7 +310,7 @@ export function Footer() {
 
               <li>
                 <a
-                  href="mailto:goamoments.com@gmail.com"
+                  href="mailto:info@goamoments.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-start gap-2 sm:gap-3"
@@ -319,7 +319,7 @@ export function Footer() {
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
 
                   <span className="break-all text-xs text-muted-foreground transition-colors group-hover:text-primary sm:text-sm">
-                    goamoments.com@gmail.com
+                    info@goamoments.com
                   </span>
                 </a>
               </li>

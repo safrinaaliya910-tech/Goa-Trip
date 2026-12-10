@@ -89,6 +89,20 @@ export async function POST(req: Request) {
     });
 
     const attachments: any[] = [];
+
+    // 0. Embed the brand logo so it renders directly in the email header (not just as a file attachment)
+    try {
+      const logoPath = path.join(process.cwd(), "public", "images", "logo.png");
+      const logoBytes = fs.readFileSync(logoPath);
+      attachments.push({
+        filename: "logo.png",
+        content: logoBytes,
+        cid: "goamomentslogo", // referenced in the HTML below as cid:goamomentslogo
+      });
+      console.log("✅ Logo embedded for email header.");
+    } catch (logoErr) {
+      console.error("⚠️ Warning: Failed to embed logo in email.", logoErr);
+    }
     
     // 1. Process Digital Membership Card Safely
     if (cardImage) {
@@ -254,8 +268,8 @@ export async function POST(req: Request) {
 
     // 🟢 FIX: Wrap in a promise to catch explicit send failures
     const mailInfo = await transporter.sendMail({
-      from: '"GOA MOMENTS" <support@goamoments.com>',
-      replyTo: "support@goamoments.com",
+      from: '"GOA MOMENTS" <info@goamoments.com>',
+      replyTo: "info@goamoments.com",
       to: email,
       subject: `Welcome to GOA MOMENTS — ${plan} Membership Activated`,
       attachments: attachments,
@@ -270,6 +284,12 @@ export async function POST(req: Request) {
             
             <tr>
               <td style="padding:34px 30px 20px;text-align:center;border-bottom:1px solid rgba(212,175,55,0.35);">
+                <img
+                  src="cid:goamomentslogo"
+                  alt="GOA MOMENTS"
+                  width="72"
+                  style="display:block;margin:0 auto 14px;border:0;outline:none;text-decoration:none;max-width:72px;"
+                />
                 <div style="font-size:30px;font-weight:700;letter-spacing:3px;color:#d4af37;">
                   GOA MOMENTS
                 </div>

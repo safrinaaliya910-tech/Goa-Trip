@@ -205,7 +205,7 @@ export default function ContactPage() {
     {
       icon: Mail,
       label: t("contact.public.info.i1.label"),
-      value: "goamoments.com@gmail.com",
+      value: "info@goamoments.com",
     },
     {
       icon: Phone,

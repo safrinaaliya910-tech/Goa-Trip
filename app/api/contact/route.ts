@@ -27,9 +27,9 @@ export async function POST(req: Request) {
 
     // Send the email TO the Goa Moments admin email
     await transporter.sendMail({
-      from: '"Goa Moments Website" <support@goamoments.com>', // Or your verified sender email
-      replyTo: email, // This allows you to click "Reply" in Gmail and email the customer directly
-      to: "goamoments.com@gmail.com",
+      from: '"Goa Moments Website" <info@goamoments.com>',
+replyTo: email,
+to: "info@goamoments.com",
       subject: `New Contact Form Inquiry: ${supportType || "General"}`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
