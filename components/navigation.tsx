@@ -122,7 +122,7 @@ export function Navigation() {
                 className="flex items-center gap-2.5"
               >
                 <Image src="/images/goa_tourism.png" alt="Goa Tourism" width={55} height={28} className="h-7 w-auto object-contain opacity-100 drop-shadow-md" />
-                <span className={`text-[10px] font-medium leading-tight tracking-widest whitespace-nowrap ${isPaymentPage ? 'text-black/80' : 'text-white/90 drop-shadow-md'}`}>
+                <span className={`text-[10px] font-medium leading-tight tracking-widest whitespace-nowrap ${isPaymentPage ? 'text-black/80' : 'text-foreground/90'}`}>
                   Goa Tourism<br />Dev. Corp.
                 </span>
               </motion.div>
@@ -137,7 +137,7 @@ export function Navigation() {
                 className="flex items-center gap-2.5"
               >
                 <Image src={startupLogo} alt="Startup India" width={55} height={28} className="h-7 w-auto object-contain opacity-100 drop-shadow-md" />
-                <span className={`text-[10px] font-medium tracking-widest whitespace-nowrap pt-0.5 ${isPaymentPage ? 'text-black/80' : 'text-white/90 drop-shadow-md'}`}>
+                <span className={`text-[10px] font-medium tracking-widest whitespace-nowrap pt-0.5 ${isPaymentPage ? 'text-black/80' : 'text-foreground/90'}`}>
                   Startup India
                 </span>
               </motion.div>
@@ -152,7 +152,7 @@ export function Navigation() {
                 className="flex items-center gap-2.5"
               >
                 <Image src={nidhiLogo} alt="NIDHI" width={45} height={22} className="h-6 w-auto object-contain opacity-100 drop-shadow-md" />
-                <span className={`text-[10px] font-medium tracking-widest whitespace-nowrap pt-0.5 ${isPaymentPage ? 'text-black/80' : 'text-white/90 drop-shadow-md'}`}>
+                <span className={`text-[10px] font-medium tracking-widest whitespace-nowrap pt-0.5 ${isPaymentPage ? 'text-black/80' : 'text-foreground/90'}`}>
                   NIDHI
                 </span>
               </motion.div>

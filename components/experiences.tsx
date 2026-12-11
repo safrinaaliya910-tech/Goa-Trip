@@ -26,8 +26,8 @@ type LoopingVideoProps = {
 };
 
 /**
- * Loads the video only when the Experience section is near the viewport.
- * The poster image remains visible until the video is ready.
+- Loads the video only when the Experience section is near the viewport.
+- The poster image remains visible until the video is ready.
  */
 function LoopingVideo({
   src,
@@ -44,8 +44,8 @@ function LoopingVideo({
   const [videoFailed, setVideoFailed] = useState(false);
 
   /**
-   * Attach each video source gradually.
-   * This prevents all five videos from downloading at exactly the same time.
+- Attach each video source gradually.
+- This prevents all five videos from downloading at exactly the same time.
    */
   useEffect(() => {
     if (!shouldLoad || sourceAttached) {
@@ -62,8 +62,8 @@ function LoopingVideo({
   }, [shouldLoad, sourceAttached, delayMs]);
 
   /**
-   * IMPORTANT FIX:
-   * After attaching the src dynamically, force the browser to load it.
+- IMPORTANT FIX:
+- After attaching the src dynamically, force the browser to load it.
    */
   useEffect(() => {
     const video = videoRef.current;
@@ -113,8 +113,8 @@ function LoopingVideo({
     video.addEventListener("error", handleError);
 
     /**
-     * Critical line:
-     * The src was added dynamically, so tell the browser to reload it.
+- Critical line:
+- The src was added dynamically, so tell the browser to reload it.
      */
     video.load();
 
@@ -127,8 +127,8 @@ function LoopingVideo({
   }, [sourceAttached, src]);
 
   /**
-   * Play while the Experience section is visible.
-   * Pause when the user leaves the section or changes browser tabs.
+- Play while the Experience section is visible.
+- Pause when the user leaves the section or changes browser tabs.
    */
   useEffect(() => {
     const video = videoRef.current;
@@ -200,7 +200,7 @@ function LoopingVideo({
   }, [shouldPlay, sourceAttached, src, videoFailed]);
 
   /**
-   * Pause when this carousel card is removed.
+- Pause when this carousel card is removed.
    */
   useEffect(() => {
     return () => {
@@ -263,20 +263,20 @@ export function Experiences() {
   const [currentIndex, setCurrentIndex] = useState(1);
 
   /**
-   * Becomes true once the Experience section approaches the viewport.
-   * It remains true afterward so already-downloaded videos stay cached.
+- Becomes true once the Experience section approaches the viewport.
+- It remains true afterward so already-downloaded videos stay cached.
    */
   const [shouldLoadVideos, setShouldLoadVideos] = useState(false);
 
   /**
-   * Controls whether videos should currently play.
+- Controls whether videos should currently play.
    */
   const [sectionVisible, setSectionVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
 
   /**
-   * Mobile: centre plus two side cards = three looping videos.
-   * Desktop: centre plus four side cards = five looping videos.
+- Mobile: centre plus two side cards = three looping videos.
+- Desktop: centre plus four side cards = five looping videos.
    */
   const [renderRadius, setRenderRadius] = useState(1);
 
@@ -340,7 +340,7 @@ export function Experiences() {
   ];
 
   /**
-   * Detect mobile or desktop.
+- Detect mobile or desktop.
    */
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 768px)");
@@ -367,8 +367,8 @@ export function Experiences() {
   }, []);
 
   /**
-   * Start loading videos when the Experience section is about
-   * 350px away from the viewport.
+- Start loading videos when the Experience section is about
+- 350px away from the viewport.
    */
   useEffect(() => {
     const section = sectionRef.current;
@@ -418,7 +418,7 @@ export function Experiences() {
   }, []);
 
   /**
-   * Pause videos when the user changes tabs or minimizes the browser.
+- Pause videos when the user changes tabs or minimizes the browser.
    */
   useEffect(() => {
     const updatePageVisibility = () => {
@@ -458,285 +458,278 @@ export function Experiences() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      id="experiences"
-      className="relative overflow-hidden bg-[#050505] py-20 sm:py-28 md:py-32"
-    >
-      {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C5A059] opacity-[0.06] blur-[180px]" />
+    <>
+      <section
+        ref={sectionRef}
+        id="experiences"
+        className="relative overflow-hidden bg-[#050505] py-20 sm:py-28 md:py-32"
+      >
+        {/* Background glow */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C5A059] opacity-[0.06] blur-[180px]" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Header */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.8,
-          }}
-          className="mb-14 flex flex-col items-center text-center md:mb-16"
-        >
-          <Link
-            href="/membership"
-            className="mb-10 inline-block transition-transform duration-500 hover:scale-105"
-            aria-label="View Goa Moments Membership"
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+          {/* Header */}
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 30,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.8,
+            }}
+            className="mb-14 flex flex-col items-center text-center md:mb-16"
           >
-            <Image
-              src="/images/membership-logo.png"
-              alt="Goa Moments Membership"
-              width={220}
-              height={110}
-              quality={80}
-              className="h-20 w-auto object-contain drop-shadow-2xl sm:h-24"
-            />
-          </Link>
+            <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#C5A059] drop-shadow-md sm:mb-4 sm:text-xs">
+              {t("experiences.badge")}
+            </p>
 
-          <p className="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#C5A059] drop-shadow-md sm:mb-4 sm:text-xs">
-            {t("experiences.badge")}
-          </p>
+            <h2 className="font-serif text-3xl font-light tracking-wide text-white sm:text-4xl md:text-5xl">
+              {t("experiences.title").split(" ")[0]}{" "}
 
-          <h2 className="font-serif text-3xl font-light tracking-wide text-white sm:text-4xl md:text-5xl">
-            {t("experiences.title").split(" ")[0]}{" "}
-
-            <span className="font-medium text-[#C5A059]">
-              {t("experiences.title")
-                .split(" ")
-                .slice(1)
-                .join(" ")}
-            </span>
-          </h2>
-        </motion.div>
-
-        {/* Carousel */}
-        <div className="perspective-[2000px] relative flex h-[550px] w-full items-start justify-center sm:h-[600px] md:h-[650px]">
-          <AnimatePresence initial={false}>
-            {experienceKeys.map((experience, index) => {
-              const totalExperiences = experienceKeys.length;
-
-              let delta = index - currentIndex;
-
-              if (delta > Math.floor(totalExperiences / 2)) {
-                delta -= totalExperiences;
-              }
-
-              if (delta < -Math.floor(totalExperiences / 2)) {
-                delta += totalExperiences;
-              }
-
-              /**
-               * Mobile renders three cards.
-               * Desktop renders five cards.
-               */
-              if (Math.abs(delta) > renderRadius) {
-                return null;
-              }
-
-              const isActive = delta === 0;
-              const distanceFromCentre = Math.abs(delta);
-
-              const xOffset = isActive
-                ? "0%"
-                : delta === -1
-                  ? "-60%"
-                  : delta === 1
-                    ? "60%"
-                    : delta === -2
-                      ? "-100%"
-                      : "100%";
-
-              const scale = isActive
-                ? 1
-                : distanceFromCentre === 1
-                  ? 0.8
-                  : 0.65;
-
-              const rotateY = isActive
-                ? 0
-                : delta === -1
-                  ? 25
-                  : delta === 1
-                    ? -25
-                    : delta === -2
-                      ? 35
-                      : -35;
-
-              const zIndex = isActive
-                ? 40
-                : 30 - distanceFromCentre;
-
-              const opacity = isActive
-                ? 1
-                : distanceFromCentre === 1
-                  ? 0.6
-                  : 0.2;
-
-              /**
-               * Load the centre video first.
-               * Then the nearest side videos.
-               * Then the furthest side videos.
-               */
-              const videoLoadDelay = isActive
-                ? 0
-                : distanceFromCentre === 1
-                  ? 250 + (delta > 0 ? 100 : 0)
-                  : 600 + (delta > 0 ? 150 : 0);
-
-              return (
-                <motion.div
-                  key={experience.key}
-                  className={`absolute h-[360px] w-full max-w-[320px] cursor-pointer overflow-hidden rounded-xl transition-colors duration-300 sm:h-[400px] sm:max-w-[450px] md:h-[460px] md:max-w-[550px] ${
-                    isActive
-                      ? "border border-[#C5A059]/60 shadow-[0_0_50px_rgba(197,160,89,0.2)]"
-                      : "border border-white/10 shadow-2xl hover:border-[#C5A059]/40 hover:shadow-[0_0_30px_rgba(197,160,89,0.15)]"
-                  }`}
-                  initial={false}
-                  animate={{
-                    x: xOffset,
-                    scale,
-                    rotateY,
-                    zIndex,
-                    opacity,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    scale: 0.55,
-                  }}
-                  transition={{
-                    duration: 0.7,
-                    ease: [0.25, 1, 0.5, 1],
-                  }}
-                  style={{
-                    transformStyle: "preserve-3d",
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden",
-                    willChange: "transform, opacity",
-                    // Glass floor reflection effect via mask gradient
-WebkitBoxReflect:
-  "below 0px linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.15) 25%, transparent 65%)",                  }}
-                  onClick={() => {
-                    if (!isActive) {
-                      setCurrentIndex(index);
-                    }
-                  }}
-                >
-                  <LoopingVideo
-                    src={experience.video}
-                    poster={experience.image}
-                    alt={`${experience.title} experience`}
-                    shouldLoad={shouldLoadVideos}
-                    shouldPlay={shouldPlayVideos}
-                    delayMs={videoLoadDelay}
-                  />
-
-                  {/* Text-readability gradient */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent opacity-90" />
-
-                  {/* Experience information */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-                    <motion.div
-                      animate={{
-                        opacity: isActive ? 1 : 0.4,
-                        y: isActive ? 0 : 15,
-                      }}
-                      transition={{
-                        duration: 0.5,
-                      }}
-                    >
-                      <p className="mb-2 text-[9px] uppercase tracking-[0.2em] text-[#C5A059] drop-shadow-md sm:text-[10px]">
-                        {experience.subtitle}
-                      </p>
-
-                      <h3 className="mb-3 font-serif text-2xl text-white drop-shadow-lg sm:text-3xl">
-                        {experience.title}
-                      </h3>
-
-                      <p className="mb-5 line-clamp-2 max-w-[90%] text-xs leading-relaxed text-white/80 drop-shadow-md sm:text-sm">
-                        {experience.description}
-                      </p>
-
-                      <div className="group flex w-max items-center gap-3 pt-2">
-                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C5A059] drop-shadow-md">
-                          {t("experiences.discover") ||
-                            "Discover"}
-                        </span>
-
-                        <div className="h-[2px] w-12 bg-[#C5A059] shadow-[0_0_8px_rgba(197,160,89,0.8)] transition-all duration-300" />
-                      </div>
-                    </motion.div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </div>
-
-        {/* Pagination */}
-        <div className="relative z-50 -mt-8 flex items-center justify-center gap-4 sm:gap-8">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Show previous experience"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A059]/40 bg-transparent text-[#C5A059] transition-all duration-300 hover:border-[#C5A059] hover:bg-[#C5A059]/10 sm:h-12 sm:w-12"
-          >
-            <ArrowLeft
-              className="h-4 w-4 sm:h-5 sm:w-5"
-              strokeWidth={1.5}
-            />
-          </button>
-
-          <div className="flex flex-col items-center gap-2 px-4 sm:gap-3 sm:px-6">
-            <div className="font-serif text-lg tracking-widest text-white drop-shadow-md sm:text-xl">
-              {(currentIndex + 1)
-                .toString()
-                .padStart(2, "0")}
-
-              <span className="ml-1.5 text-xs text-white/40 sm:text-sm">
-                {" "}
-                /{" "}
-                {experienceKeys.length
-                  .toString()
-                  .padStart(2, "0")}
+              <span className="font-medium text-[#C5A059]">
+                {t("experiences.title")
+                  .split(" ")
+                  .slice(1)
+                  .join(" ")}
               </span>
-            </div>
+            </h2>
+          </motion.div>
 
-            <div className="flex items-center gap-2 sm:gap-3">
-              <div className="h-[3px] w-[3px] rounded-full bg-[#C5A059]/40" />
-              <div className="h-[3px] w-[3px] rounded-full bg-[#C5A059]/70" />
+          {/* Carousel */}
+          <div className="perspective-[2000px] relative flex h-[550px] w-full items-start justify-center sm:h-[600px] md:h-[650px]">
+            <AnimatePresence initial={false}>
+              {experienceKeys.map((experience, index) => {
+                const totalExperiences = experienceKeys.length;
 
-              <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#C5A059] sm:w-20" />
+                let delta = index - currentIndex;
 
-              <div className="h-2 w-2 rounded-full bg-[#ffebb3] shadow-[0_0_12px_3px_rgba(212,175,55,0.8)] sm:h-2.5 sm:w-2.5" />
+                if (delta > Math.floor(totalExperiences / 2)) {
+                  delta -= totalExperiences;
+                }
 
-              <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#C5A059] sm:w-20" />
+                if (delta < -Math.floor(totalExperiences / 2)) {
+                  delta += totalExperiences;
+                }
 
-              <div className="h-[3px] w-[3px] rounded-full bg-[#C5A059]/70" />
-              <div className="h-[3px] w-[3px] rounded-full bg-[#C5A059]/40" />
-            </div>
+                /**
+- Mobile renders three cards.
+- Desktop renders five cards.
+                 */
+                if (Math.abs(delta) > renderRadius) {
+                  return null;
+                }
+
+                const isActive = delta === 0;
+                const distanceFromCentre = Math.abs(delta);
+
+                const xOffset = isActive
+                  ? "0%"
+                  : delta === -1
+                    ? "-60%"
+                    : delta === 1
+                      ? "60%"
+                      : delta === -2
+                        ? "-100%"
+                        : "100%";
+
+                const scale = isActive
+                  ? 1
+                  : distanceFromCentre === 1
+                    ? 0.8
+                    : 0.65;
+
+                const rotateY = isActive
+                  ? 0
+                  : delta === -1
+                    ? 25
+                    : delta === 1
+                      ? -25
+                      : delta === -2
+                        ? 35
+                        : -35;
+
+                const zIndex = isActive
+                  ? 40
+                  : 30 - distanceFromCentre;
+
+                const opacity = isActive
+                  ? 1
+                  : distanceFromCentre === 1
+                    ? 0.6
+                    : 0.2;
+
+                /**
+- Load the centre video first.
+- Then the nearest side videos.
+- Then the furthest side videos.
+                 */
+                const videoLoadDelay = isActive
+                  ? 0
+                  : distanceFromCentre === 1
+                    ? 250 + (delta > 0 ? 100 : 0)
+                    : 600 + (delta > 0 ? 150 : 0);
+
+                return (
+                  <motion.div
+                    key={experience.key}
+                    className={`absolute h-[360px] w-full max-w-[320px] cursor-pointer overflow-hidden rounded-xl transition-colors duration-300 sm:h-[400px] sm:max-w-[450px] md:h-[460px] md:max-w-[550px] ${
+                      isActive
+                        ? "border border-[#C5A059]/60 shadow-[0_0_50px_rgba(197,160,89,0.2)]"
+                        : "border border-white/10 shadow-2xl hover:border-[#C5A059]/40 hover:shadow-[0_0_30px_rgba(197,160,89,0.15)]"
+                    }`}
+                    initial={false}
+                    animate={{
+                      x: xOffset,
+                      scale,
+                      rotateY,
+                      zIndex,
+                      opacity,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      scale: 0.55,
+                    }}
+                    transition={{
+                      duration: 0.7,
+                      ease: [0.25, 1, 0.5, 1],
+                    }}
+                    style={{
+                      transformStyle: "preserve-3d",
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                      willChange: "transform, opacity",
+                      // Glass floor reflection effect via mask gradient
+WebkitBoxReflect:
+  "below 0px linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.15) 25%, transparent 65%)",                    }}
+                    onClick={() => {
+                      if (!isActive) {
+                        setCurrentIndex(index);
+                      }
+                    }}
+                  >
+                    <LoopingVideo
+                      src={experience.video}
+                      poster={experience.image}
+                      alt={`${experience.title} experience`}
+                      shouldLoad={shouldLoadVideos}
+                      shouldPlay={shouldPlayVideos}
+                      delayMs={videoLoadDelay}
+                    />
+
+                    {/* Text-readability gradient */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent opacity-90" />
+
+                    {/* Experience information */}
+                    <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
+                      <motion.div
+                        animate={{
+                          opacity: isActive ? 1 : 0.4,
+                          y: isActive ? 0 : 15,
+                        }}
+                        transition={{
+                          duration: 0.5,
+                        }}
+                      >
+                        <p className="mb-2 text-[9px] uppercase tracking-[0.2em] text-[#C5A059] drop-shadow-md sm:text-[10px]">
+                          {experience.subtitle}
+                        </p>
+
+                        <h3 className="mb-3 font-serif text-2xl text-white drop-shadow-lg sm:text-3xl">
+                          {experience.title}
+                        </h3>
+
+                        <p className="mb-5 line-clamp-2 max-w-[90%] text-xs leading-relaxed text-white/80 drop-shadow-md sm:text-sm">
+                          {experience.description}
+                        </p>
+
+                        <div className="group flex w-max items-center gap-3 pt-2">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C5A059] drop-shadow-md">
+                            {t("experiences.discover") ||
+                              "Discover"}
+                          </span>
+
+                          <div className="h-[2px] w-12 bg-[#C5A059] shadow-[0_0_8px_rgba(197,160,89,0.8)] transition-all duration-300" />
+                        </div>
+                      </motion.div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
 
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Show next experience"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A059]/40 bg-transparent text-[#C5A059] transition-all duration-300 hover:border-[#C5A059] hover:bg-[#C5A059]/10 sm:h-12 sm:w-12"
-          >
-            <ArrowRight
-              className="h-4 w-4 sm:h-5 sm:w-5"
-              strokeWidth={1.5}
-            />
-          </button>
-        </div>
+          {/* Pagination */}
+          <div className="relative z-50 -mt-8 flex items-center justify-center gap-4 sm:gap-8">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Show previous experience"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A059]/40 bg-transparent text-[#C5A059] transition-all duration-300 hover:border-[#C5A059] hover:bg-[#C5A059]/10 sm:h-12 sm:w-12"
+            >
+              <ArrowLeft
+                className="h-4 w-4 sm:h-5 sm:w-5"
+                strokeWidth={1.5}
+              />
+            </button>
 
-        {/* Membership logo */}
+            <div className="flex flex-col items-center gap-2 px-4 sm:gap-3 sm:px-6">
+              <div className="font-serif text-lg tracking-widest text-white drop-shadow-md sm:text-xl">
+                {(currentIndex + 1)
+                  .toString()
+                  .padStart(2, "0")}
+
+                <span className="ml-1.5 text-xs text-white/40 sm:text-sm">
+                  {" "}
+                  /{" "}
+                  {experienceKeys.length
+                    .toString()
+                    .padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="h-[3px] w-[3px] rounded-full bg-[#C5A059]/40" />
+                <div className="h-[3px] w-[3px] rounded-full bg-[#C5A059]/70" />
+
+                <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#C5A059] sm:w-20" />
+
+                <div className="h-2 w-2 rounded-full bg-[#ffebb3] shadow-[0_0_12px_3px_rgba(212,175,55,0.8)] sm:h-2.5 sm:w-2.5" />
+
+                <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#C5A059] sm:w-20" />
+
+                <div className="h-[3px] w-[3px] rounded-full bg-[#C5A059]/70" />
+                <div className="h-[3px] w-[3px] rounded-full bg-[#C5A059]/40" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Show next experience"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A059]/40 bg-transparent text-[#C5A059] transition-all duration-300 hover:border-[#C5A059] hover:bg-[#C5A059]/10 sm:h-12 sm:w-12"
+            >
+              <ArrowRight
+                className="h-4 w-4 sm:h-5 sm:w-5"
+                strokeWidth={1.5}
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* New section below reflection and above footer */}
+      <section
+        id="membership-logo-section"
+        aria-label="Goa Moments Membership"
+        className="relative z-20 flex w-full items-center justify-center bg-[#050505] py-24 sm:py-28 md:py-32"
+      >
         <motion.div
           initial={{
             opacity: 0,
@@ -753,7 +746,7 @@ WebkitBoxReflect:
           transition={{
             duration: 0.8,
           }}
-          className="mt-24 flex justify-center sm:mt-28 md:mt-32"
+          className="flex justify-center px-4 sm:px-6"
         >
           <Link
             href="/membership"
@@ -763,14 +756,14 @@ WebkitBoxReflect:
             <Image
               src="/images/membership-logo.png"
               alt="Goa Moments Membership"
-              width={360}
-              height={180}
+              width={440}
+              height={220}
               quality={80}
-              className="h-28 w-auto object-contain drop-shadow-[0_0_30px_rgba(197,160,89,0.28)] sm:h-32 md:h-[144px] lg:h-[160px]"
+              className="h-36 w-auto object-contain drop-shadow-[0_0_30px_rgba(197,160,89,0.28)] sm:h-44 md:h-48 lg:h-52"
             />
           </Link>
         </motion.div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

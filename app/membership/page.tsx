@@ -17,6 +17,7 @@ import { Footer } from "@/components/footer";
 import { useTranslation } from "@/components/providers";
 import { PhoneInput } from "@/components/phone-input";
 import { isValidPhoneNumber } from "libphonenumber-js/max";
+import { EmailOtp } from "@/components/email-otp";
 import {
   Check,
   Crown,
@@ -342,6 +343,7 @@ export default function MembershipPage() {
   const [lastName, setLastName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [emailError, setEmailError] = useState("");
+  const [emailVerified, setEmailVerified] = useState(false);
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerAddress, setCustomerAddress] = useState("");
   const [customerCity, setCustomerCity] = useState("");
@@ -468,13 +470,14 @@ export default function MembershipPage() {
     setCheckoutStep(1);
   };
 
-  const closeCheckout = () => {
+    const closeCheckout = () => {
     setSelectedTier(null);
     setCheckoutStep(1);
     setFirstName("");
     setLastName("");
     setCustomerEmail("");
     setEmailError("");
+    setEmailVerified(false);
     setCustomerPhone("");
     setCustomerAddress("");
     setCustomerCity("");
@@ -490,6 +493,7 @@ export default function MembershipPage() {
   const canContinueToConfirm =
     firstName.trim() !== "" &&
     lastName.trim() !== "" &&
+    emailVerified &&
     isEmailValid &&
     isValidPhoneNumber(customerPhone) &&
     customerAddress.trim() !== "" &&
@@ -1102,128 +1106,104 @@ export default function MembershipPage() {
                             />
                           </div>
                         </div>
-                        <div>
+                                                <div>
                           <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
                             {t("membership.checkout.form.email")}
                           </label>
-                          <input
-                            ref={emailRef}
-                            type="email"
-                            inputMode="email"
-                            value={customerEmail}
-                            onChange={(e) => {
-                              setCustomerEmail(e.target.value);
-                              if (emailError && isValidEmailAddress(e.target.value)) {
-                                setEmailError("");
-                              }
-                            }}
-                            onBlur={handleEmailBlur}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                e.preventDefault();
-                                if (!isValidEmailAddress(customerEmail)) {
-                                  setEmailError("Please enter a valid email address (e.g. name@example.com).");
-                                  return;
-                                }
-                                setEmailError("");
-                                phoneRef.current?.focus();
-                              }
-                            }}
-                            placeholder="Enter your email"
-                            autoComplete="email"
-                            aria-invalid={emailError !== ""}
-                            className={`w-full border ${
-                              emailError ? "border-[#E57373]" : "border-border"
-                            } bg-background px-4 py-3 font-[Arial,sans-serif] text-sm text-foreground outline-none transition focus:border-primary placeholder:font-normal placeholder:tracking-normal`}
-                          />
-                          {emailError && (
-                            <p className="mt-2 text-xs font-medium text-[#E57373]">
-                              {emailError}
-                            </p>
-                          )}
-                        </div>
-                        <div>
-                          <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                            {t("membership.checkout.form.phone")}
-                          </label>
-                          <PhoneInput
-                            inputRef={phoneRef}
-                            value={customerPhone}
-                            onChange={setCustomerPhone}
-                            onEnter={() => addressRef.current?.focus()}
+                          <EmailOtp
+                            email={customerEmail}
+                            isValid={isEmailValid}
+                            verified={emailVerified}
+                            inputRef={emailRef}
+                            onEmailChange={setCustomerEmail}
+                            onVerified={setEmailVerified}
                           />
                         </div>
-                        <div>
-                          <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                            {t("membership.checkout.form.address")}
-                          </label>
-                          <div className="relative">
-                            <input
-                              ref={addressRef}
-                              type="text"
-                              value={customerAddress}
-                              onChange={(e) => {
-                                setCustomerAddress(e.target.value);
-                                if (addressError) setAddressError("");
-                              }}
-                              onKeyDown={(e) => {
-                                if (e.key === "Enter") {
-                                  e.preventDefault();
-                                  cityRef.current?.focus();
-                                }
-                              }}
-                              placeholder="Enter country, state, pincode, address"
-                              autoComplete="street-address"
-                              className={`w-full border ${addressError ? "border-[#E57373]" : "border-border"} bg-background px-4 py-3 pr-12 font-[Arial,sans-serif] text-sm text-foreground outline-none transition focus:border-primary placeholder:font-normal placeholder:tracking-normal`}
-                            />
+
+                        {emailVerified && (
+                          <>
+                            <div>
+                              <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                                {t("membership.checkout.form.phone")}
+                              </label>
+                              <PhoneInput
+                                inputRef={phoneRef}
+                                value={customerPhone}
+                                onChange={setCustomerPhone}
+                                onEnter={() => addressRef.current?.focus()}
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                                {t("membership.checkout.form.address")}
+                              </label>
+                              <div className="relative">
+                                <input
+                                  ref={addressRef}
+                                  type="text"
+                                  value={customerAddress}
+                                  onChange={(e) => {
+                                    setCustomerAddress(e.target.value);
+                                    if (addressError) setAddressError("");
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                      e.preventDefault();
+                                      cityRef.current?.focus();
+                                    }
+                                  }}
+                                  placeholder="Enter country, state, pincode, address"
+                                  autoComplete="street-address"
+                                  className={`w-full border ${addressError ? "border-[#E57373]" : "border-border"} bg-background px-4 py-3 pr-12 font-[Arial,sans-serif] text-sm text-foreground outline-none transition focus:border-primary placeholder:font-normal placeholder:tracking-normal`}
+                                />
+                                <button
+                                  type="button"
+                                  onClick={handleGetLocation}
+                                  disabled={isFetchingLocation}
+                                  title="Fetch current location"
+                                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-primary disabled:opacity-50"
+                                >
+                                  {isFetchingLocation ? (
+                                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                                  ) : (
+                                    <MapPin className="h-5 w-5" />
+                                  )}
+                                </button>
+                              </div>
+                              {addressError && (
+                                <p className="mt-2 text-xs font-medium text-[#E57373]">{addressError}</p>
+                              )}
+                            </div>
+                            <div>
+                              <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                                {t("membership.checkout.form.city")}
+                              </label>
+                              <input
+                                ref={cityRef}
+                                type="text"
+                                value={customerCity}
+                                onChange={(e) => setCustomerCity(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") {
+                                    e.preventDefault();
+                                    if (canContinueToConfirm) handleContinue();
+                                  }
+                                }}
+                                placeholder="Enter your city"
+                                autoComplete="address-level2"
+                                className="w-full border border-border bg-background px-4 py-3 font-[Arial,sans-serif] text-sm text-foreground outline-none transition focus:border-primary placeholder:font-normal placeholder:tracking-normal"
+                              />
+                            </div>
                             <button
                               type="button"
-                              onClick={handleGetLocation}
-                              disabled={isFetchingLocation}
-                              title="Fetch current location"
-                              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-primary disabled:opacity-50"
+                              onClick={handleContinue}
+                              disabled={!canContinueToConfirm}
+                              className="mt-2 w-full bg-primary px-5 py-4 font-[Arial,sans-serif] text-[13px] font-bold uppercase tracking-widest text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                              {isFetchingLocation ? (
-                                <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                              ) : (
-                                <MapPin className="h-5 w-5" />
-                              )}
+                              {t("membership.checkout.btnContinue")}
                             </button>
-                          </div>
-                          {addressError && (
-                            <p className="mt-2 text-xs font-medium text-[#E57373]">
-                              {addressError}
-                            </p>
-                          )}
-                        </div>
-                        <div>
-                          <label className="mb-2 block font-[Arial,sans-serif] text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                            {t("membership.checkout.form.city")}
-                          </label>
-                          <input
-                            ref={cityRef}
-                            type="text"
-                            value={customerCity}
-                            onChange={(e) => setCustomerCity(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                e.preventDefault();
-                                if (canContinueToConfirm) handleContinue();
-                              }
-                            }}
-                            placeholder="Enter your city"
-                            autoComplete="address-level2"
-                            className="w-full border border-border bg-background px-4 py-3 font-[Arial,sans-serif] text-sm text-foreground outline-none transition focus:border-primary placeholder:font-normal placeholder:tracking-normal"
-                          />
-                        </div>
-                        <button
-                          type="button"
-                          onClick={handleContinue}
-                          disabled={!canContinueToConfirm}
-                          className="mt-2 w-full bg-primary px-5 py-4 font-[Arial,sans-serif] text-[13px] font-bold uppercase tracking-widest text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                          {t("membership.checkout.btnContinue")}
-                        </button>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
