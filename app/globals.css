@@ -200,8 +200,8 @@
   }
 
   /*
-   * Luxury font only for important headings.
-   * Existing heading sizes remain unchanged.
+- Luxury font only for important headings.
+- Existing heading sizes remain unchanged.
    */
   h1,
   h2,
@@ -217,7 +217,7 @@
   }
 
   /*
-   * Smaller headings remain clean and readable.
+- Smaller headings remain clean and readable.
    */
   h4,
   h5,
@@ -233,7 +233,7 @@
   }
 
   /*
-   * Forms, prices and numbers.
+- Forms, prices and numbers.
    */
   button,
   input,
@@ -272,7 +272,7 @@
 }
 
 /*
- * Use these classes only for premium titles.
+- Use these classes only for premium titles.
  */
 .font-display,
 .font-heading,
@@ -283,4 +283,252 @@
     Georgia,
     "Times New Roman",
     serif !important;
+}
+
+/* ====== LIGHT THEME FIXES ====== */
+
+/* "white" text and borders become dark ink */
+html.light {
+  --color-white: #1f1b12;
+}
+html.light .bg-white {
+  background-color: #ffffff;
+}
+/* Video cards in Experience Bento: dark glass overlay + crisp white/gold text in light theme */
+html.light main section:has(video) [class*="backdrop-blur"] {
+  background-color: rgba(10, 10, 10, 0.78) !important;
+  border-color: rgba(212, 175, 55, 0.35) !important;
+  color: #ffffff !important;
+}
+
+html.light main section:has(video) [class*="backdrop-blur"] h3,
+html.light main section:has(video) [class*="backdrop-blur"] p {
+  color: #ffffff !important;
+}
+
+html.light main section:has(video) [class*="backdrop-blur"] p:first-child {
+  color: #f0d77f !important;
+}
+
+html.light main section:has(video) [class*="backdrop-blur"] p:last-child {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+/* Tier card buttons in white theme: high-contrast text on Gold & Diamond buttons */
+html.light main article[class*="rounded-[24px]"] button[type="button"] {
+  background-color: #7c5812 !important;
+  border-color: #7c5812 !important;
+  color: #fffdf8 !important;
+}
+
+/* Keep Platinum button distinct in white theme */
+html.light main article[class*="rounded-[24px]"] button[type="button"]:has(span:first-child:not(:empty)) {
+  font-weight: 600;
+}
+
+/* Main page & section dark backgrounds become crisp cream / white */
+html.light main,
+html.light :is(
+  [class~="bg-[#020202]"],
+  [class~="bg-[#030303]"],
+  [class~="bg-[#040404]"],
+  [class~="bg-[#050505]"]
+):not([class~="inset-0"]) {
+  background-color: var(--background);
+}
+html.light .access-pill-badge {
+  background: #fffdf8 !important;
+  border-color: #c5a059 !important;
+  color: #7c5812 !important;
+  box-shadow: 0 8px 24px rgba(20, 18, 14, 0.08) !important;
+}
+
+/* Cards, orbs, and elevated surfaces become white / warm ivory */
+html.light :is(
+  [class~="bg-[#070707]"],
+  [class~="bg-[#080807]"],
+  [class~="bg-[#080808]"],
+  [class~="bg-[#080806]"],
+  [class~="bg-[#090806]"],
+  [class~="bg-[#0a0a0a]/80"],
+  [class~="bg-black/35"],
+  [class~="bg-black/20"],
+  [class~="bg-black/40"],
+  [class~="bg-black/55"],
+  [class~="bg-black/75"]
+):not([class~="inset-0"]) {
+  background-color: #fffdf8;
+}
+html.light main .access-pill-badge,
+html.light main div.access-pill-badge {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  color: #7c5812 !important;
+  font-weight: 600 !important;
+}
+
+/* Membership TierCard surfaces in white theme: bright ivory/gold cards with crisp ink */
+html.light main article[class*="rounded-[24px]"] {
+  background: linear-gradient(
+    155deg,
+    #ffffff 0%,
+    #fffdf7 58%,
+    #faf3df 100%
+  ) !important;
+  border-color: rgba(166, 124, 34, 0.38) !important;
+  box-shadow:
+    0 20px 50px rgba(31, 27, 18, 0.08),
+    0 0 0 1px rgba(197, 160, 89, 0.14) !important;
+  color: #1f1b12;
+}
+
+/* Popular badge & icon box inside TierCard in white theme */
+html.light main [class*="bg-[#17150f]"] {
+  background-color: #fffaf0 !important;
+  border-color: rgba(166, 124, 34, 0.45) !important;
+  color: #8c6719 !important;
+}
+
+html.light main article[class*="rounded-[24px]"] [class*="bg-black/30"] {
+  background-color: rgba(197, 160, 89, 0.12) !important;
+}
+
+html.light main article[class*="rounded-[24px]"] h3,
+html.light main article[class*="rounded-[24px]"] .text-white {
+  color: #1f1b12 !important;
+}
+
+html.light main article[class*="rounded-[24px]"] [class*="text-white/42"],
+html.light main article[class*="rounded-[24px]"] [class*="text-white/46"],
+html.light main article[class*="rounded-[24px]"] [class*="text-white/54"] {
+  color: rgba(31, 27, 18, 0.78) !important;
+}
+
+html.light main article[class*="rounded-[24px]"] [class*="text-white/28"] {
+  color: rgba(31, 27, 18, 0.56) !important;
+}
+
+html.light main article[class*="rounded-[24px]"] [class*="border-white/[0.07]"],
+html.light main article[class*="rounded-[24px]"] [class*="border-white/[0.045]"] {
+  border-color: rgba(166, 124, 34, 0.18) !important;
+}
+
+/* Override inline dark radial gradients on the About Orb & Vision card in light mode */
+html.light main div[style*="radial-gradient(circle at center, rgba(214,180,90,0.13)"] {
+  background: radial-gradient(
+    circle at center,
+    rgba(197, 160, 89, 0.16) 0%,
+    rgba(255, 253, 248, 0.96) 62%,
+    #ffffff 100%
+  ) !important;
+}
+
+html.light main div[style*="radial-gradient(circle at center, rgba(214,180,90,0.12)"] {
+  background: radial-gradient(
+    circle at center,
+    rgba(197, 160, 89, 0.14),
+    rgba(255, 253, 248, 0.92) 70%
+  ) !important;
+}
+
+/* Central logo medallion in LuxuryOrb: clean white/cream instead of dark black/75 + mix-blend-screen */
+html.light main [class*="rounded-full"][class*="bg-black/75"] {
+  background-color: #fffdf8 !important;
+  border-color: rgba(163, 124, 44, 0.45) !important;
+}
+
+html.light main img[src="/images/logo.png"] {
+  mix-blend-mode: normal !important;
+  filter: brightness(0.95) contrast(1.1);
+}
+
+/* Keep hero photo readable without heavy black vignette */
+html.light main section:first-of-type .bg-black\/45 {
+  background-color: rgba(255, 250, 240, 0.28);
+}
+
+html.light main section:first-of-type .from-black\/70 {
+  --tw-gradient-from: rgba(250, 246, 236, 0.72) var(--tw-gradient-from-position);
+}
+
+html.light main section:first-of-type .to-\[\#020202\] {
+  --tw-gradient-to: var(--background) var(--tw-gradient-to-position);
+}
+
+html.light main section:first-of-type .from-black {
+  --tw-gradient-from: rgba(250, 246, 236, 0.85) var(--tw-gradient-from-position);
+}
+
+html.light main section:first-of-type div[style*="radial-gradient(circle at center, transparent 15%, rgba(0,0,0,0.72)"] {
+  background: radial-gradient(
+    circle at center,
+    transparent 20%,
+    rgba(250, 246, 236, 0.55) 100%
+  ) !important;
+}
+
+/* Keep the main hero title ("OUR STORY") crisp and legible with subtle light backing */
+html.light main section:first-of-type h1 {
+  color: #1f1b12;
+  text-shadow: 0 2px 24px rgba(255, 253, 248, 0.9);
+}
+
+html.light main section:first-of-type p {
+  color: rgba(31, 27, 18, 0.72);
+}
+
+/* membership plans background */
+html.light [class="pointer-events-none absolute inset-0 -z-20"] {
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(197, 160, 89, 0.14),
+    transparent 42%
+  ), var(--background) !important;
+}
+
+/* dark rings around round icons */
+html.light [class*="shadow-[0_0_0_"] {
+  box-shadow: 0 0 0 8px var(--background);
+}
+
+/* faint text needs stronger dark contrast in white theme */
+html.light :is(
+  [class*="text-white/2"],
+  [class*="text-white/3"],
+  [class*="text-white/4"],
+  [class*="text-white/5"]
+) {
+  color: var(--muted-foreground);
+}
+
+/* Gold accent text readability on cream/white surfaces */
+html.light main :is(
+  .text-\[\#d6b45a\],
+  .text-\[\#e2c36a\],
+  .text-\[\#C5A059\],
+  .text-\[\#d4af37\]
+) {
+  color: #8c6719;
+}
+
+/* areas over photos, videos and dark cards stay dark with white text */
+html.light :is(
+  #experiences [class*="cursor-pointer"][class*="rounded-xl"],
+  article[class*="min-h-[545px]"],
+  [class*="max-w-[470px]"],
+  section[class*="min-h-[720px]"],
+  section[class*="h-[78svh]"],
+  section[class*="min-h-[760px]"],
+  [class*="min-h-[430px]"],
+  [class*="min-h-[360px]"],
+  [class*="min-h-[350px]"],
+  [class*="bg-black/55"]
+) {
+  --color-white: #1f1b12;
+  --muted-foreground: rgb(31 27 18 / 0.72);
+  --primary: oklch(0.55 0.12 85);
+  color: #1f1b12;
 }

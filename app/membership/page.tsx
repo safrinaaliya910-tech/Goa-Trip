@@ -310,12 +310,12 @@ function TierCard({
 }
 
 /**
- * Practical RFC 5322-style email validation.
- * This mirrors the pattern used by major production forms (Stripe, Google,
- * HubSpot, etc.): it checks for a correct local-part@domain structure,
- * requires a real top-level domain, and rejects consecutive dots,
- * leading/trailing dots, and disallowed characters — without being so
- * strict that it rejects legitimate addresses (plus-tags, subdomains, etc.).
+- Practical RFC 5322-style email validation.
+- This mirrors the pattern used by major production forms (Stripe, Google,
+- HubSpot, etc.): it checks for a correct local-part@domain structure,
+- requires a real top-level domain, and rejects consecutive dots,
+- leading/trailing dots, and disallowed characters — without being so
+- strict that it rejects legitimate addresses (plus-tags, subdomains, etc.).
  */
 const EMAIL_PATTERN =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,63}$/;
@@ -991,20 +991,20 @@ export default function MembershipPage() {
                   </h3>
                   <div className="mt-6 flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-widest">
                     <span className="rounded-full bg-primary px-3 py-1 text-primary-foreground font-[Arial,sans-serif] font-bold">
-                      1. {t("membership.checkout.indicator1")}
+1. {t("membership.checkout.indicator1")}
                     </span>
                     <span
                       className={`rounded-full px-3 py-1 font-[Arial,sans-serif] font-bold ${
                         checkoutStep >= 2 ? "bg-primary text-primary-foreground" : "border border-border text-muted-foreground"
                       }`}
                     >
-                      2. {t("membership.checkout.indicator2")}
+2. {t("membership.checkout.indicator2")}
                     </span>
                     <span className="rounded-full border border-border text-muted-foreground font-[Arial,sans-serif] font-bold">
-                      3. {t("membership.checkout.indicator3")}
+3. {t("membership.checkout.indicator3")}
                     </span>
                     <span className="rounded-full border border-border px-3 py-1 text-muted-foreground font-[Arial,sans-serif] font-bold">
-                      4. {t("membership.checkout.indicator4")}
+4. {t("membership.checkout.indicator4")}
                     </span>
                   </div>
                 </div>

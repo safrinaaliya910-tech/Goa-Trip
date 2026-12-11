@@ -62,19 +62,19 @@ function SectionHeading({
         }`}
       >
         <span className="h-px w-9 bg-gradient-to-r from-transparent to-primary/80" />
-        <p className="text-[10px] uppercase tracking-[0.38em] text-primary sm:text-xs">
+        <p className="text-[10px] uppercase tracking-[0.38em] text-primary sm:text-xs [.light_&]:text-[#8c6719]">
           {eyebrow}
         </p>
         <span className="h-px w-9 bg-gradient-to-l from-transparent to-primary/80" />
       </div>
 
-      <h2 className="mt-5 font-serif text-3xl font-light leading-tight text-foreground sm:text-4xl lg:text-5xl">
+      <h2 className="mt-5 font-serif text-3xl font-light leading-tight text-foreground sm:text-4xl lg:text-5xl [.light_&]:text-[#14120e]">
         {title}
       </h2>
 
       {description && (
         <p
-          className={`mt-5 text-sm leading-7 text-muted-foreground sm:text-base ${
+          className={`mt-5 text-sm leading-7 text-muted-foreground sm:text-base [.light_&]:text-[#3c3629] ${
             align === "center" ? "mx-auto max-w-3xl" : "max-w-2xl"
           }`}
         >
@@ -170,7 +170,7 @@ function HeroAccessPass() {
               }
         }
         transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        className="absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-primary/15 sm:h-[370px] sm:w-[370px]"
+        className="absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-primary/15 sm:h-[370px] sm:w-[370px] [.light_&]:border-[#c5a059]/45"
       />
 
       <motion.div
@@ -191,26 +191,26 @@ function HeroAccessPass() {
         initial={{ opacity: 0, y: 35, rotateZ: -3 }}
         animate={{ opacity: 1, y: 0, rotateZ: -3 }}
         transition={{ duration: 1, delay: 0.25, ease: easeOutExpo }}
-        className="absolute left-[4%] top-[11%] h-[255px] w-[88%] rounded-[28px] border border-primary/18 bg-black/50 shadow-[0_35px_100px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:h-[300px]"
+        className="absolute left-[4%] top-[11%] h-[255px] w-[88%] rounded-[28px] border border-primary/18 bg-black/50 shadow-[0_35px_100px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:h-[300px] [.light_&]:border-[#d8c394] [.light_&]:bg-white/80 [.light_&]:shadow-[0_24px_60px_rgba(20,18,14,0.08)]"
       />
 
       <motion.div
         initial={{ opacity: 0, y: 45, rotateZ: 4 }}
         animate={{ opacity: 1, y: 0, rotateZ: 4 }}
         transition={{ duration: 1, delay: 0.35, ease: easeOutExpo }}
-        className="absolute left-[7%] top-[14%] h-[255px] w-[88%] rounded-[28px] border border-primary/14 bg-[linear-gradient(145deg,rgba(212,175,55,0.09),rgba(6,6,6,0.88)_48%,rgba(212,175,55,0.05))] shadow-[0_35px_100px_rgba(0,0,0,0.72)] backdrop-blur-xl sm:h-[300px]"
+        className="absolute left-[7%] top-[14%] h-[255px] w-[88%] rounded-[28px] border border-primary/14 bg-[linear-gradient(145deg,rgba(212,175,55,0.09),rgba(6,6,6,0.88)_48%,rgba(212,175,55,0.05))] shadow-[0_35px_100px_rgba(0,0,0,0.72)] backdrop-blur-xl sm:h-[300px] [.light_&]:border-[#c5a059]/55 [.light_&]:bg-[linear-gradient(145deg,#ffffff_0%,#fffaf0_55%,#f6ebd2_100%)] [.light_&]:shadow-[0_24px_60px_rgba(20,18,14,0.09)]"
       />
 
       <motion.div
         initial={{ opacity: 0, y: 50, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 1, delay: 0.45, ease: easeOutExpo }}
-        className="absolute left-1/2 top-1/2 h-[270px] w-[88%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[30px] border border-primary/35 bg-[linear-gradient(135deg,#15130e_0%,#080808_48%,#171208_100%)] shadow-[0_45px_120px_rgba(0,0,0,0.82),0_0_55px_rgba(212,175,55,0.12)] sm:h-[320px]"
+        className="absolute left-1/2 top-1/2 h-[270px] w-[88%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[30px] border border-primary/35 bg-[linear-gradient(135deg,#15130e_0%,#080808_48%,#171208_100%)] shadow-[0_45px_120px_rgba(0,0,0,0.82),0_0_55px_rgba(212,175,55,0.12)] sm:h-[320px] [.light_&]:border-[#b9913b] [.light_&]:bg-[linear-gradient(140deg,#ffffff_0%,#fffdf7_52%,#f3e5c3_100%)] [.light_&]:shadow-[0_28px_70px_rgba(20,18,14,0.12)]"
         style={{ transformStyle: "preserve-3d" }}
       >
-        <div className="absolute inset-[7px] rounded-[24px] border border-white/[0.045]" />
-        <div className="absolute -right-20 -top-24 h-56 w-56 rounded-full border border-primary/15" />
-        <div className="absolute -bottom-20 -left-20 h-52 w-52 rounded-full border border-primary/10" />
+        <div className="absolute inset-[7px] rounded-[24px] border border-white/[0.045] [.light_&]:border-[#c5a059]/35" />
+        <div className="absolute -right-20 -top-24 h-56 w-56 rounded-full border border-primary/15 [.light_&]:border-[#c5a059]/30" />
+        <div className="absolute -bottom-20 -left-20 h-52 w-52 rounded-full border border-primary/10 [.light_&]:border-[#c5a059]/25" />
 
         <motion.div
           aria-hidden="true"
@@ -227,15 +227,15 @@ function HeroAccessPass() {
 
         <div className="relative flex h-full flex-col justify-between p-7 sm:p-9">
           <div className="flex items-start justify-between">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/[0.06] shadow-[inset_0_0_20px_rgba(212,175,55,0.06)]">
-              <Crown className="h-6 w-6 text-primary" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/[0.06] shadow-[inset_0_0_20px_rgba(212,175,55,0.06)] [.light_&]:border-[#b9913b]/50 [.light_&]:bg-[#fff9ea]">
+              <Crown className="h-6 w-6 text-primary [.light_&]:text-[#8c6719]" />
             </div>
 
             <div className="text-right">
-              <p className="text-[8px] uppercase tracking-[0.38em] text-white/30">
+              <p className="text-[8px] uppercase tracking-[0.38em] text-white/30 [.light_&]:text-[#5c523c]">
                 Secure access
               </p>
-              <p className="mt-2 font-mono text-xs tracking-[0.22em] text-primary/80">
+              <p className="mt-2 font-mono text-xs tracking-[0.22em] text-primary/80 [.light_&]:text-[#8c6719]">
                 GM / 24 / 7
               </p>
             </div>
@@ -243,22 +243,22 @@ function HeroAccessPass() {
 
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-9 bg-primary/70" />
-              <span className="text-[9px] uppercase tracking-[0.4em] text-primary/75">
+              <span className="h-px w-9 bg-primary/70 [.light_&]:bg-[#8c6719]" />
+              <span className="text-[9px] uppercase tracking-[0.4em] text-primary/75 [.light_&]:text-[#8c6719]">
                 Goa Moments
               </span>
             </div>
-            <p className="mt-4 font-serif text-3xl font-light uppercase tracking-[0.16em] text-white sm:text-4xl">
+            <p className="mt-4 font-serif text-3xl font-light uppercase tracking-[0.16em] text-white sm:text-4xl [.light_&]:text-[#14120e]">
               Member Access
             </p>
           </div>
 
-          <div className="flex items-end justify-between border-t border-white/[0.07] pt-5">
-            <div className="flex items-center gap-2 text-[9px] uppercase tracking-[0.28em] text-white/35">
-              <MapPin className="h-3.5 w-3.5 text-primary" />
+          <div className="flex items-end justify-between border-t border-white/[0.07] pt-5 [.light_&]:border-[#e2d3b0]">
+            <div className="flex items-center gap-2 text-[9px] uppercase tracking-[0.28em] text-white/35 [.light_&]:text-[#3c3629]">
+              <MapPin className="h-3.5 w-3.5 text-primary [.light_&]:text-[#8c6719]" />
               Goa, India
             </div>
-            <LockKeyhole className="h-5 w-5 text-primary/75" />
+            <LockKeyhole className="h-5 w-5 text-primary/75 [.light_&]:text-[#8c6719]" />
           </div>
         </div>
       </motion.div>
@@ -267,7 +267,7 @@ function HeroAccessPass() {
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1, duration: 0.7 }}
-        className="absolute bottom-4 left-0 rounded-full border border-primary/20 bg-black/65 px-4 py-2 text-[9px] uppercase tracking-[0.28em] text-white/45 backdrop-blur-xl"
+        className="access-pill-badge absolute bottom-4 left-0 rounded-full border border-primary/20 bg-black/65 px-4 py-2 text-[9px] font-medium uppercase tracking-[0.28em] text-white/45 backdrop-blur-xl"
       >
         Premium savings
       </motion.div>
@@ -276,14 +276,13 @@ function HeroAccessPass() {
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.1, duration: 0.7 }}
-        className="absolute right-0 top-5 rounded-full border border-primary/20 bg-black/65 px-4 py-2 text-[9px] uppercase tracking-[0.28em] text-white/45 backdrop-blur-xl"
+        className="access-pill-badge absolute right-0 top-5 rounded-full border border-primary/20 bg-black/65 px-4 py-2 text-[9px] font-medium uppercase tracking-[0.28em] text-white/45 backdrop-blur-xl"
       >
         Curated access
       </motion.div>
     </div>
   );
 }
-
 export default function MembershipActivitiesPage() {
   const { t } = useTranslation();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -402,7 +401,7 @@ export default function MembershipActivitiesPage() {
   ];
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#030303] text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#030303] text-white [.light_&]:bg-[#faf7f0] [.light_&]:text-[#14120e]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -420,7 +419,7 @@ export default function MembershipActivitiesPage() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 opacity-[0.22]"
+        className="pointer-events-none fixed inset-0 opacity-[0.22] [.light_&]:opacity-[0.35]"
         style={{
           backgroundImage:
             "linear-gradient(rgba(212,175,55,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.035) 1px, transparent 1px)",
@@ -433,7 +432,7 @@ export default function MembershipActivitiesPage() {
       <Navigation />
 
       {/* HERO — editorial split with animated access pass */}
-      <section className="relative isolate min-h-[720px] overflow-hidden border-b border-white/[0.05] px-5 pb-20 pt-32 sm:px-7 lg:px-10 lg:pb-24 lg:pt-36">
+      <section className="relative isolate min-h-[720px] overflow-hidden border-b border-white/[0.05] px-5 pb-20 pt-32 sm:px-7 lg:px-10 lg:pb-24 lg:pt-36 [.light_&]:border-[#e6dcc4]">
         <div className="absolute inset-0 -z-30">
           <Image
             src="/images/membership-hero.jpg"
@@ -441,12 +440,12 @@ export default function MembershipActivitiesPage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-[0.17]"
+            className="object-cover object-center opacity-[0.17] [.light_&]:opacity-[0.12]"
           />
         </div>
-        <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(3,3,3,0.98)_0%,rgba(3,3,3,0.88)_48%,rgba(3,3,3,0.64)_100%)]" />
-        <div className="absolute inset-0 -z-20 bg-gradient-to-b from-black/50 via-transparent to-[#030303]" />
-        <div className="absolute left-[48%] top-[15%] -z-10 h-[520px] w-[520px] rounded-full bg-primary/[0.11] blur-[120px]" />
+        <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(3,3,3,0.98)_0%,rgba(3,3,3,0.88)_48%,rgba(3,3,3,0.64)_100%)] [.light_&]:bg-[linear-gradient(90deg,rgba(255,253,248,0.98)_0%,rgba(250,247,240,0.92)_52%,rgba(255,253,248,0.78)_100%)]" />
+        <div className="absolute inset-0 -z-20 bg-gradient-to-b from-black/50 via-transparent to-[#030303] [.light_&]:from-[#ffffff]/70 [.light_&]:to-[#faf7f0]" />
+        <div className="absolute left-[48%] top-[15%] -z-10 h-[520px] w-[520px] rounded-full bg-primary/[0.11] blur-[120px] [.light_&]:bg-[#d4af37]/15" />
 
         <div className="relative mx-auto grid min-h-[560px] max-w-7xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
           <div>
@@ -456,8 +455,8 @@ export default function MembershipActivitiesPage() {
               transition={{ duration: 0.8, ease: easeOutExpo }}
               className="flex items-center gap-4"
             >
-              <span className="h-px w-12 bg-primary/80" />
-              <p className="text-[10px] uppercase tracking-[0.42em] text-primary sm:text-xs">
+              <span className="h-px w-12 bg-primary/80 [.light_&]:bg-[#8c6719]" />
+              <p className="text-[10px] uppercase tracking-[0.42em] text-primary sm:text-xs [.light_&]:text-[#8c6719]">
                 {t("activities.hero.pretitle")}
               </p>
             </motion.div>
@@ -466,10 +465,10 @@ export default function MembershipActivitiesPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.08, ease: easeOutExpo }}
-              className="mt-7 max-w-3xl font-serif text-4xl font-light leading-[1.08] text-white sm:text-5xl lg:text-6xl xl:text-[4.6rem]"
+              className="mt-7 max-w-3xl font-serif text-4xl font-light leading-[1.08] text-white sm:text-5xl lg:text-6xl xl:text-[4.6rem] [.light_&]:text-[#14120e]"
             >
-              {t("activities.hero.title1")} {" "}
-              <span className="bg-gradient-to-r from-[#a77c24] via-[#f0d77f] to-[#a77c24] bg-clip-text text-transparent">
+              {t("activities.hero.title1")}{" "}
+              <span className="bg-gradient-to-r from-[#a77c24] via-[#f0d77f] to-[#a77c24] bg-clip-text text-transparent [.light_&]:from-[#7c5812] [.light_&]:via-[#b5892b] [.light_&]:to-[#7c5812]">
                 {t("activities.hero.title2")}
               </span>
             </motion.h1>
@@ -478,7 +477,7 @@ export default function MembershipActivitiesPage() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.18, ease: easeOutExpo }}
-              className="mt-7 max-w-2xl text-base leading-8 text-white/48 sm:text-lg"
+              className="mt-7 max-w-2xl text-base leading-8 text-white/48 sm:text-lg [.light_&]:text-[#3c3629]"
             >
               {t("activities.hero.subtitle")}
             </motion.p>
@@ -491,7 +490,7 @@ export default function MembershipActivitiesPage() {
             >
               <a
                 href="/membership"
-                className="group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden border border-primary bg-primary px-7 py-3 text-[11px] font-medium uppercase tracking-[0.24em] text-black shadow-[0_16px_45px_rgba(212,175,55,0.18)]"
+                className="group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden border border-primary bg-primary px-7 py-3 text-[11px] font-medium uppercase tracking-[0.24em] text-black shadow-[0_16px_45px_rgba(212,175,55,0.18)] [.light_&]:border-[#8c6719] [.light_&]:bg-gradient-to-r [.light_&]:from-[#8c6719] [.light_&]:via-[#b5892b] [.light_&]:to-[#8c6719] [.light_&]:text-[#ffffff]"
               >
                 <span className="absolute inset-0 -translate-x-full bg-[#efd477] transition-transform duration-500 group-hover:translate-x-0" />
                 <span className="relative">{t("activities.hero.btnBuy")}</span>
@@ -500,7 +499,7 @@ export default function MembershipActivitiesPage() {
 
               <a
                 href="#benefits"
-                className="inline-flex min-h-12 items-center justify-center border border-white/12 bg-white/[0.025] px-7 py-3 text-[11px] uppercase tracking-[0.24em] text-white/75 backdrop-blur-xl transition hover:border-primary/55 hover:text-primary"
+                className="inline-flex min-h-12 items-center justify-center border border-white/12 bg-white/[0.025] px-7 py-3 text-[11px] uppercase tracking-[0.24em] text-white/75 backdrop-blur-xl transition hover:border-primary/55 hover:text-primary [.light_&]:border-[#b9913b] [.light_&]:bg-[#ffffff] [.light_&]:text-[#14120e] [.light_&]:hover:bg-[#fff9ea] [.light_&]:hover:text-[#8c6719]"
               >
                 {t("activities.hero.btnExplore")}
               </a>
@@ -510,16 +509,16 @@ export default function MembershipActivitiesPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.8 }}
-              className="mt-10 grid max-w-xl grid-cols-3 border-y border-white/[0.06] py-5"
+              className="mt-10 grid max-w-xl grid-cols-3 border-y border-white/[0.06] py-5 [.light_&]:border-[#e6dcc4]"
             >
               {[ShieldCheck, Sparkles, ConciergeBell].map((Icon, index) => (
                 <div
                   key={index}
-                  className={`flex items-center justify-center gap-2 text-[9px] uppercase tracking-[0.22em] text-white/35 ${
-                    index !== 2 ? "border-r border-white/[0.06]" : ""
+                  className={`flex items-center justify-center gap-2 text-[9px] uppercase tracking-[0.22em] text-white/35 [.light_&]:text-[#14120e] ${
+                    index !== 2 ? "border-r border-white/[0.06] [.light_&]:border-[#e6dcc4]" : ""
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 text-primary/75" />
+                  <Icon className="h-3.5 w-3.5 text-primary/75 [.light_&]:text-[#8c6719]" />
                   <span className="hidden sm:inline">
                     {index === 0 ? "Verified" : index === 1 ? "Curated" : "Assisted"}
                   </span>
@@ -554,18 +553,18 @@ export default function MembershipActivitiesPage() {
                   transition={{ duration: 0.65, delay: index * 0.08, ease: easeOutExpo }}
                   className="group relative"
                 >
-                  <div className="relative z-10 mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-primary/24 bg-[#080806] shadow-[0_0_0_10px_#030303] transition duration-500 group-hover:border-primary/70 group-hover:shadow-[0_0_0_10px_#030303,0_0_45px_rgba(212,175,55,0.18)]">
-                    <benefit.icon className="h-7 w-7 text-primary" />
-                    <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full border border-primary/25 bg-black text-[9px] font-mono text-primary/70">
+                  <div className="relative z-10 mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-primary/24 bg-[#080806] shadow-[0_0_0_10px_#030303] transition duration-500 group-hover:border-primary/70 group-hover:shadow-[0_0_0_10px_#030303,0_0_45px_rgba(212,175,55,0.18)] [.light_&]:border-[#b9913b]/60 [.light_&]:bg-[#ffffff] [.light_&]:shadow-[0_0_0_10px_#faf7f0]">
+                    <benefit.icon className="h-7 w-7 text-primary [.light_&]:text-[#8c6719]" />
+                    <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full border border-primary/25 bg-black text-[9px] font-mono text-primary/70 [.light_&]:border-[#b9913b] [.light_&]:bg-[#fffdf8] [.light_&]:font-semibold [.light_&]:text-[#8c6719]">
                       0{index + 1}
                     </span>
                   </div>
 
-                  <div className="-mt-4 min-h-[205px] rounded-[24px] border border-white/[0.065] bg-[linear-gradient(180deg,rgba(212,175,55,0.055),rgba(255,255,255,0.015))] px-6 pb-7 pt-14 text-center transition duration-500 hover:border-primary/28 hover:bg-[linear-gradient(180deg,rgba(212,175,55,0.08),rgba(255,255,255,0.02))]">
-                    <h3 className="font-serif text-xl font-light text-white sm:text-2xl">
+                  <div className="-mt-4 min-h-[205px] rounded-[24px] border border-white/[0.065] bg-[linear-gradient(180deg,rgba(212,175,55,0.055),rgba(255,255,255,0.015))] px-6 pb-7 pt-14 text-center transition duration-500 hover:border-primary/28 hover:bg-[linear-gradient(180deg,rgba(212,175,55,0.08),rgba(255,255,255,0.02))] [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#ffffff] [.light_&]:shadow-[0_14px_35px_rgba(20,18,14,0.05)]">
+                    <h3 className="font-serif text-xl font-light text-white sm:text-2xl [.light_&]:text-[#14120e]">
                       {benefit.title}
                     </h3>
-                    <p className="mt-4 text-sm leading-7 text-white/42">
+                    <p className="mt-4 text-sm leading-7 text-white/42 [.light_&]:text-[#3c3629]">
                       {benefit.description}
                     </p>
                   </div>
@@ -577,15 +576,15 @@ export default function MembershipActivitiesPage() {
       </section>
 
       {/* MEMBERSHIP ACCESS DOSSIERS */}
-      <section className="relative border-y border-white/[0.045] bg-[#050505] px-5 py-20 sm:px-7 lg:px-10 lg:py-24">
+      <section className="relative border-y border-white/[0.045] bg-[#050505] px-5 py-20 sm:px-7 lg:px-10 lg:py-24 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#f7f2e7]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(212,175,55,0.08),transparent_40%)]" />
         <div className="relative mx-auto max-w-7xl">
           <SectionHeading
             eyebrow={t("activities.access.pretitle")}
             title={
               <>
-                {t("activities.access.title1")} {" "}
-                <span className="text-primary">{t("activities.access.title2")}</span>
+                {t("activities.access.title1")}{" "}
+                <span className="text-primary [.light_&]:text-[#8c6719]">{t("activities.access.title2")}</span>
               </>
             }
             description={t("activities.access.subtitle")}
@@ -610,62 +609,62 @@ export default function MembershipActivitiesPage() {
                 >
                   <TiltPanel
                     strength={4}
-                    className={`rounded-[28px] border p-1 shadow-[0_26px_80px_rgba(0,0,0,0.48)] ${
+                    className={`rounded-[28px] border p-1 shadow-[0_26px_80px_rgba(0,0,0,0.48)] [.light_&]:shadow-[0_18px_45px_rgba(20,18,14,0.07)] ${
                       isDiamond
-                        ? "border-primary/45 bg-[linear-gradient(105deg,rgba(212,175,55,0.16),rgba(255,255,255,0.025)_38%,rgba(212,175,55,0.06))]"
-                        : "border-white/[0.08] bg-white/[0.018]"
+                        ? "border-primary/45 bg-[linear-gradient(105deg,rgba(212,175,55,0.16),rgba(255,255,255,0.025)_38%,rgba(212,175,55,0.06))] [.light_&]:border-[#b9913b] [.light_&]:bg-[#ffffff]"
+                        : "border-white/[0.08] bg-white/[0.018] [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#ffffff]"
                     }`}
                   >
-                    <div className="relative overflow-hidden rounded-[24px] bg-[#070707]">
+                    <div className="relative overflow-hidden rounded-[24px] bg-[#070707] [.light_&]:bg-[#ffffff]">
                       <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-transparent via-primary/80 to-transparent" />
                       <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full border border-primary/[0.08]" />
                       <div className="absolute -bottom-24 right-20 h-56 w-56 rounded-full bg-primary/[0.035] blur-3xl" />
 
                       <div className="relative grid gap-0 lg:grid-cols-[0.8fr_1.2fr]">
-                        <div className="border-b border-white/[0.06] p-7 sm:p-9 lg:border-b-0 lg:border-r">
+                        <div className="border-b border-white/[0.06] p-7 sm:p-9 lg:border-b-0 lg:border-r [.light_&]:border-[#ede4cf]">
                           <div className="flex items-start justify-between gap-5">
-                            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/30 bg-primary/[0.065]">
-                              <item.icon className="h-7 w-7 text-primary" />
+                            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/30 bg-primary/[0.065] [.light_&]:border-[#c5a059]/60 [.light_&]:bg-[#fff9ea]">
+                              <item.icon className="h-7 w-7 text-primary [.light_&]:text-[#8c6719]" />
                             </div>
 
                             <div className="text-right">
-                              <p className="text-[8px] uppercase tracking-[0.34em] text-white/24">
+                              <p className="text-[8px] uppercase tracking-[0.34em] text-white/24 [.light_&]:text-[#6d624b]">
                                 Access dossier
                               </p>
-                              <p className="mt-2 font-mono text-xs tracking-[0.22em] text-primary/65">
+                              <p className="mt-2 font-mono text-xs tracking-[0.22em] text-primary/65 [.light_&]:text-[#8c6719]">
                                 0{index + 1} / 03
                               </p>
                             </div>
                           </div>
 
-                          <span className="mt-7 inline-flex rounded-full border border-primary/25 bg-primary/[0.04] px-4 py-2 text-[9px] uppercase tracking-[0.3em] text-primary/80">
+                          <span className="mt-7 inline-flex rounded-full border border-primary/25 bg-primary/[0.04] px-4 py-2 text-[9px] uppercase tracking-[0.3em] text-primary/80 [.light_&]:border-[#c5a059]/55 [.light_&]:bg-[#fff9ea] [.light_&]:text-[#8c6719]">
                             {item.badge}
                           </span>
 
-                          <h3 className="mt-5 font-serif text-3xl font-light uppercase tracking-[0.08em] text-white sm:text-4xl">
+                          <h3 className="mt-5 font-serif text-3xl font-light uppercase tracking-[0.08em] text-white sm:text-4xl [.light_&]:text-[#14120e]">
                             {item.name}
                           </h3>
-                          <h4 className="mt-3 font-serif text-xl font-light text-primary/90 sm:text-2xl">
+                          <h4 className="mt-3 font-serif text-xl font-light text-primary/90 sm:text-2xl [.light_&]:text-[#8c6719]">
                             {item.title}
                           </h4>
-                          <p className="mt-5 text-sm leading-7 text-white/42">
+                          <p className="mt-5 text-sm leading-7 text-white/42 [.light_&]:text-[#3c3629]">
                             {item.description}
                           </p>
 
                           <div className="mt-7 grid grid-cols-2 gap-3">
-                            <div className="rounded-2xl border border-white/[0.065] bg-white/[0.018] p-4">
-                              <p className="text-[8px] uppercase tracking-[0.26em] text-primary/70">
+                            <div className="rounded-2xl border border-white/[0.065] bg-white/[0.018] p-4 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#fffdf8]">
+                              <p className="text-[8px] uppercase tracking-[0.26em] text-primary/70 [.light_&]:text-[#8c6719]">
                                 {t("activities.access.memberAccessLabel")}
                               </p>
-                              <p className="mt-2 text-sm leading-6 text-white/65">
+                              <p className="mt-2 text-sm leading-6 text-white/65 [.light_&]:text-[#14120e]">
                                 {item.access}
                               </p>
                             </div>
-                            <div className="rounded-2xl border border-white/[0.065] bg-white/[0.018] p-4">
-                              <p className="text-[8px] uppercase tracking-[0.26em] text-primary/70">
+                            <div className="rounded-2xl border border-white/[0.065] bg-white/[0.018] p-4 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#fffdf8]">
+                              <p className="text-[8px] uppercase tracking-[0.26em] text-primary/70 [.light_&]:text-[#8c6719]">
                                 {t("activities.access.supportLevelLabel")}
                               </p>
-                              <p className="mt-2 text-sm leading-6 text-white/65">
+                              <p className="mt-2 text-sm leading-6 text-white/65 [.light_&]:text-[#14120e]">
                                 {item.support}
                               </p>
                             </div>
@@ -674,7 +673,7 @@ export default function MembershipActivitiesPage() {
 
                         <div className="p-7 sm:p-9">
                           <div className="flex items-center justify-between gap-4">
-                            <p className="text-[9px] uppercase tracking-[0.32em] text-primary/80">
+                            <p className="text-[9px] uppercase tracking-[0.32em] text-primary/80 [.light_&]:text-[#8c6719]">
                               {t("activities.access.whyValuableLabel")}
                             </p>
                             <span className="hidden h-px flex-1 bg-gradient-to-r from-primary/20 to-transparent sm:block" />
@@ -684,19 +683,19 @@ export default function MembershipActivitiesPage() {
                             {item.points.map((point) => (
                               <li
                                 key={point}
-                                className="flex items-start gap-3 text-sm leading-6 text-white/46"
+                                className="flex items-start gap-3 text-sm leading-6 text-white/46 [.light_&]:text-[#2b261c]"
                               >
-                                <span className="mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-primary/35 bg-primary/[0.05]">
-                                  <Check className="h-2.5 w-2.5 text-primary" />
+                                <span className="mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-primary/35 bg-primary/[0.05] [.light_&]:border-[#c5a059]/65 [.light_&]:bg-[#fff9ea]">
+                                  <Check className="h-2.5 w-2.5 text-primary [.light_&]:text-[#8c6719]" />
                                 </span>
                                 <span>{point}</span>
                               </li>
                             ))}
                           </ul>
 
-                          <div className="mt-7 rounded-2xl border border-primary/18 bg-[linear-gradient(90deg,rgba(212,175,55,0.08),rgba(212,175,55,0.02))] p-5">
-                            <p className="text-sm leading-7 text-white/65">
-                              <span className="mr-2 text-primary">
+                          <div className="mt-7 rounded-2xl border border-primary/18 bg-[linear-gradient(90deg,rgba(212,175,55,0.08),rgba(212,175,55,0.02))] p-5 [.light_&]:border-[#c5a059]/45 [.light_&]:bg-[#fffdf8]">
+                            <p className="text-sm leading-7 text-white/65 [.light_&]:text-[#14120e]">
+                              <span className="mr-2 font-semibold text-primary [.light_&]:text-[#8c6719]">
                                 {t("activities.access.bestChoiceLabel")}
                               </span>
                               {item.highlight}
@@ -730,10 +729,10 @@ export default function MembershipActivitiesPage() {
                             ].map((entry) => (
                               <div
                                 key={entry.label}
-                                className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.018] px-2 py-3 text-center transition hover:border-primary/25 hover:bg-primary/[0.035]"
+                                className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.018] px-2 py-3 text-center transition hover:border-primary/25 hover:bg-primary/[0.035] [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#fffdf8]"
                               >
-                                <entry.icon className="h-4 w-4 text-primary" />
-                                <span className="text-[8px] uppercase leading-4 tracking-[0.18em] text-white/32">
+                                <entry.icon className="h-4 w-4 text-primary [.light_&]:text-[#8c6719]" />
+                                <span className="text-[8px] uppercase leading-4 tracking-[0.18em] text-white/32 [.light_&]:text-[#3c3629]">
                                   {entry.label}
                                 </span>
                               </div>
@@ -751,7 +750,7 @@ export default function MembershipActivitiesPage() {
           <div className="mt-10 text-center">
             <a
               href="/membership"
-              className="group inline-flex items-center gap-3 rounded-full border border-primary/40 bg-primary/[0.06] px-7 py-3 text-[10px] uppercase tracking-[0.25em] text-primary transition hover:bg-primary hover:text-black"
+              className="group inline-flex items-center gap-3 rounded-full border border-primary/40 bg-primary/[0.06] px-7 py-3 text-[10px] uppercase tracking-[0.25em] text-primary transition hover:bg-primary hover:text-black [.light_&]:border-[#8c6719] [.light_&]:bg-gradient-to-r [.light_&]:from-[#8c6719] [.light_&]:via-[#b5892b] [.light_&]:to-[#8c6719] [.light_&]:text-[#ffffff]"
             >
               {t("activities.access.btnChoose")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -769,17 +768,17 @@ export default function MembershipActivitiesPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, ease: easeOutExpo }}
-              className="relative overflow-hidden rounded-[30px] border border-white/[0.07] bg-[#070707] p-7 lg:col-span-5 lg:p-9"
+              className="relative overflow-hidden rounded-[30px] border border-white/[0.07] bg-[#070707] p-7 lg:col-span-5 lg:p-9 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#ffffff] [.light_&]:shadow-[0_14px_35px_rgba(20,18,14,0.05)]"
             >
               <div className="absolute -left-20 -top-20 h-52 w-52 rounded-full bg-primary/[0.06] blur-3xl" />
               <div className="relative">
-                <p className="text-[10px] uppercase tracking-[0.34em] text-primary">
+                <p className="text-[10px] uppercase tracking-[0.34em] text-primary [.light_&]:text-[#8c6719]">
                   {t("activities.discounts.pretitle")}
                 </p>
-                <h2 className="mt-4 font-serif text-3xl font-light leading-tight text-white sm:text-4xl">
+                <h2 className="mt-4 font-serif text-3xl font-light leading-tight text-white sm:text-4xl [.light_&]:text-[#14120e]">
                   {t("activities.discounts.title")}
                 </h2>
-                <p className="mt-5 text-sm leading-7 text-white/42">
+                <p className="mt-5 text-sm leading-7 text-white/42 [.light_&]:text-[#3c3629]">
                   {t("activities.discounts.desc")}
                 </p>
 
@@ -791,12 +790,12 @@ export default function MembershipActivitiesPage() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: index * 0.05 }}
-                      className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.018] px-4 py-3"
+                      className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.018] px-4 py-3 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#fffdf8]"
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-primary/25 text-[9px] font-mono text-primary/70">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-primary/25 text-[9px] font-mono text-primary/70 [.light_&]:border-[#c5a059] [.light_&]:bg-[#ffffff] [.light_&]:font-semibold [.light_&]:text-[#8c6719]">
                         0{index + 1}
                       </span>
-                      <span className="text-sm leading-6 text-white/45">{venue}</span>
+                      <span className="text-sm leading-6 text-white/45 [.light_&]:text-[#14120e]">{venue}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -808,7 +807,7 @@ export default function MembershipActivitiesPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.08, ease: easeOutExpo }}
-              className="group relative min-h-[430px] overflow-hidden rounded-[30px] border border-white/[0.07] lg:col-span-7"
+              className="group relative min-h-[430px] overflow-hidden rounded-[30px] border border-white/[0.07] lg:col-span-7 [.light_&]:border-[#e6dcc4]"
             >
              <video
   src="/images/dining.mp4"
@@ -818,18 +817,18 @@ export default function MembershipActivitiesPage() {
   playsInline
   className="absolute inset-0 w-full h-full object-cover transition duration-[1600ms] group-hover:scale-105"
 />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/38 to-black/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/38 to-black/10 [.light_&]:from-[#fffdf8]/75 [.light_&]:via-[#fffdf8]/25 [.light_&]:to-transparent" />
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.22),transparent_34%)]" />
 
               <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
-                <div className="max-w-2xl rounded-[22px] border border-white/[0.08] bg-black/48 p-6 backdrop-blur-xl">
-                  <p className="text-[10px] uppercase tracking-[0.34em] text-primary">
+                <div className="max-w-2xl rounded-[22px] border border-white/[0.08] bg-black/48 p-6 backdrop-blur-xl [.light_&]:border-[#c5a059]/60 [.light_&]:bg-[#ffffff]/95 [.light_&]:shadow-[0_18px_45px_rgba(20,18,14,0.12)]">
+                  <p className="text-[10px] uppercase tracking-[0.34em] text-primary [.light_&]:text-[#8c6719]">
                     {t("activities.premium.pretitle")}
                   </p>
-                  <h3 className="mt-3 font-serif text-3xl font-light text-white sm:text-4xl">
+                  <h3 className="mt-3 font-serif text-3xl font-light text-white sm:text-4xl [.light_&]:text-[#14120e]">
                     {t("activities.premium.title")}
                   </h3>
-                  <p className="mt-4 text-sm leading-7 text-white/50">
+                  <p className="mt-4 text-sm leading-7 text-white/50 [.light_&]:text-[#3c3629]">
                     {t("activities.premium.desc")}
                   </p>
                 </div>
@@ -841,7 +840,7 @@ export default function MembershipActivitiesPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, ease: easeOutExpo }}
-              className="group relative min-h-[360px] overflow-hidden rounded-[30px] border border-white/[0.07] lg:col-span-7"
+              className="group relative min-h-[360px] overflow-hidden rounded-[30px] border border-white/[0.07] lg:col-span-7 [.light_&]:border-[#e6dcc4]"
             >
 <video
   src="/images/resort.mp4"
@@ -851,16 +850,16 @@ export default function MembershipActivitiesPage() {
   playsInline
   className="absolute inset-0 h-full w-full object-cover transition duration-[1600ms] group-hover:scale-105"
 />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/88 via-black/55 to-black/20" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/88 via-black/55 to-black/20 [.light_&]:from-[#fffdf8]/80 [.light_&]:via-[#fffdf8]/35 [.light_&]:to-transparent" />
               <div className="absolute inset-y-0 left-0 flex max-w-xl items-end p-7 sm:items-center sm:p-9">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.34em] text-primary">
+                <div className="rounded-[22px] border border-white/10 bg-black/55 p-6 backdrop-blur-md [.light_&]:border-[#c5a059]/60 [.light_&]:bg-[#ffffff]/95 [.light_&]:shadow-[0_18px_45px_rgba(20,18,14,0.12)]">
+                  <p className="text-[10px] uppercase tracking-[0.34em] text-primary [.light_&]:text-[#8c6719]">
                     {t("activities.lifetime.pretitle")}
                   </p>
-                  <h3 className="mt-3 font-serif text-3xl font-light text-white sm:text-4xl">
+                  <h3 className="mt-3 font-serif text-3xl font-light text-white sm:text-4xl [.light_&]:text-[#14120e]">
                     {t("activities.lifetime.title")}
                   </h3>
-                  <p className="mt-4 text-sm leading-7 text-white/48">
+                  <p className="mt-4 text-sm leading-7 text-white/48 [.light_&]:text-[#3c3629]">
                     {t("activities.lifetime.desc")}
                   </p>
                 </div>
@@ -872,20 +871,20 @@ export default function MembershipActivitiesPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.08, ease: easeOutExpo }}
-              className="relative overflow-hidden rounded-[30px] border border-primary/20 bg-[linear-gradient(145deg,rgba(212,175,55,0.08),rgba(255,255,255,0.015)_45%,rgba(212,175,55,0.025))] p-7 lg:col-span-5 lg:p-9"
+              className="relative overflow-hidden rounded-[30px] border border-primary/20 bg-[linear-gradient(145deg,rgba(212,175,55,0.08),rgba(255,255,255,0.015)_45%,rgba(212,175,55,0.025))] p-7 lg:col-span-5 lg:p-9 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#ffffff] [.light_&]:shadow-[0_14px_35px_rgba(20,18,14,0.05)]"
             >
               <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full border border-primary/10" />
               <div className="relative">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/28 bg-primary/[0.06]">
-                  <ConciergeBell className="h-6 w-6 text-primary" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/28 bg-primary/[0.06] [.light_&]:border-[#c5a059]/60 [.light_&]:bg-[#fff9ea]">
+                  <ConciergeBell className="h-6 w-6 text-primary [.light_&]:text-[#8c6719]" />
                 </div>
-                <p className="mt-7 text-[10px] uppercase tracking-[0.34em] text-primary">
+                <p className="mt-7 text-[10px] uppercase tracking-[0.34em] text-primary [.light_&]:text-[#8c6719]">
                   {t("activities.support.pretitle")}
                 </p>
-                <h2 className="mt-4 font-serif text-3xl font-light text-white sm:text-4xl">
+                <h2 className="mt-4 font-serif text-3xl font-light text-white sm:text-4xl [.light_&]:text-[#14120e]">
                   {t("activities.support.title")}
                 </h2>
-                <p className="mt-5 text-sm leading-7 text-white/42">
+                <p className="mt-5 text-sm leading-7 text-white/42 [.light_&]:text-[#3c3629]">
                   {t("activities.support.desc")}
                 </p>
 
@@ -906,10 +905,10 @@ export default function MembershipActivitiesPage() {
                   ].map((feature) => (
                     <div
                       key={feature.text}
-                      className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-black/20 p-4"
+                      className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-black/20 p-4 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#fffdf8]"
                     >
-                      <feature.icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <p className="text-sm leading-6 text-white/48">{feature.text}</p>
+                      <feature.icon className="mt-0.5 h-4 w-4 shrink-0 text-primary [.light_&]:text-[#8c6719]" />
+                      <p className="text-sm leading-6 text-white/48 [.light_&]:text-[#14120e]">{feature.text}</p>
                     </div>
                   ))}
                 </div>
@@ -920,7 +919,7 @@ export default function MembershipActivitiesPage() {
       </section>
 
       {/* REVIEWS — offset editorial cards */}
-      <section className="relative border-y border-white/[0.045] bg-[#050505] px-5 py-20 sm:px-7 lg:px-10 lg:py-24">
+      <section className="relative border-y border-white/[0.045] bg-[#050505] px-5 py-20 sm:px-7 lg:px-10 lg:py-24 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#f7f2e7]">
         <div className="relative mx-auto max-w-7xl">
           <SectionHeading
             eyebrow={t("activities.reviews.pretitle")}
@@ -935,7 +934,7 @@ export default function MembershipActivitiesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.7, delay: index * 0.09, ease: easeOutExpo }}
-                className={`relative overflow-hidden rounded-[26px] border border-white/[0.07] bg-[#080808] p-7 ${
+                className={`relative overflow-hidden rounded-[26px] border border-white/[0.07] bg-[#080808] p-7 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#ffffff] [.light_&]:shadow-[0_14px_35px_rgba(20,18,14,0.05)] ${
                   index === 1 ? "md:mt-10" : ""
                 }`}
               >
@@ -943,19 +942,19 @@ export default function MembershipActivitiesPage() {
                   ”
                 </span>
                 <div className="relative">
-                  <div className="flex items-center gap-1 text-primary">
+                  <div className="flex items-center gap-1 text-primary [.light_&]:text-[#8c6719]">
                     {Array.from({ length: 5 }).map((_, starIndex) => (
-                      <Star key={starIndex} className="h-3.5 w-3.5 fill-primary" />
+                      <Star key={starIndex} className="h-3.5 w-3.5 fill-primary [.light_&]:fill-[#8c6719]" />
                     ))}
                   </div>
-                  <p className="mt-6 min-h-[96px] text-sm leading-7 text-white/48">
+                  <p className="mt-6 min-h-[96px] text-sm leading-7 text-white/48 [.light_&]:text-[#3c3629]">
                     “{review.text}”
                   </p>
-                  <div className="mt-7 flex items-center gap-3 border-t border-white/[0.06] pt-5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/25 bg-primary/[0.04] font-serif text-sm text-primary">
+                  <div className="mt-7 flex items-center gap-3 border-t border-white/[0.06] pt-5 [.light_&]:border-[#ede4cf]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/25 bg-primary/[0.04] font-serif text-sm text-primary [.light_&]:border-[#c5a059] [.light_&]:bg-[#fff9ea] [.light_&]:text-[#8c6719]">
                       {review.name.charAt(0)}
                     </span>
-                    <p className="text-sm tracking-wide text-white/72">{review.name}</p>
+                    <p className="text-sm tracking-wide text-white/72 [.light_&]:text-[#14120e]">{review.name}</p>
                   </div>
                 </div>
               </motion.div>
@@ -989,8 +988,8 @@ export default function MembershipActivitiesPage() {
                   transition={{ duration: 0.6, delay: index * 0.04, ease: easeOutExpo }}
                   className={`overflow-hidden rounded-[22px] border transition-colors duration-300 ${
                     isOpen
-                      ? "border-primary/35 bg-primary/[0.045]"
-                      : "border-white/[0.065] bg-white/[0.015] hover:border-primary/20"
+                      ? "border-primary/35 bg-primary/[0.045] [.light_&]:border-[#b9913b] [.light_&]:bg-[#fffdf8]"
+                      : "border-white/[0.065] bg-white/[0.015] hover:border-primary/20 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#ffffff]"
                   }`}
                 >
                   <button
@@ -1004,18 +1003,18 @@ export default function MembershipActivitiesPage() {
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-[10px] font-mono transition ${
                           isOpen
-                            ? "border-primary/50 bg-primary text-black"
-                            : "border-white/10 text-primary/65"
+                            ? "border-primary/50 bg-primary text-black [.light_&]:border-[#8c6719] [.light_&]:bg-[#8c6719] [.light_&]:text-[#ffffff]"
+                            : "border-white/10 text-primary/65 [.light_&]:border-[#d8cbb0] [.light_&]:bg-[#fffdf8] [.light_&]:text-[#8c6719]"
                         }`}
                       >
                         0{index + 1}
                       </span>
-                      <span className="font-serif text-base font-light leading-6 text-white/78 sm:text-lg">
+                      <span className="font-serif text-base font-light leading-6 text-white/78 sm:text-lg [.light_&]:text-[#14120e]">
                         {faq.question}
                       </span>
                     </div>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${
+                      className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 [.light_&]:text-[#8c6719] ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -1033,7 +1032,7 @@ export default function MembershipActivitiesPage() {
                   >
                     <div className="px-5 pb-6 pl-[4.75rem] sm:px-6 sm:pl-[5.25rem]">
                       <div className="h-px w-full bg-gradient-to-r from-primary/18 to-transparent" />
-                      <p className="pt-4 text-sm leading-7 text-white/45">{faq.answer}</p>
+                      <p className="pt-4 text-sm leading-7 text-white/45 [.light_&]:text-[#3c3629]">{faq.answer}</p>
                     </div>
                   </motion.div>
                 </motion.div>
@@ -1050,7 +1049,7 @@ export default function MembershipActivitiesPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.85, ease: easeOutExpo }}
-          className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] border border-primary/24 bg-[#070707] px-6 py-14 text-center shadow-[0_35px_110px_rgba(0,0,0,0.62)] sm:px-10 lg:py-16"
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] border border-primary/24 bg-[#070707] px-6 py-14 text-center shadow-[0_35px_110px_rgba(0,0,0,0.62)] sm:px-10 lg:py-16 [.light_&]:border-[#e6dcc4] [.light_&]:bg-[#ffffff] [.light_&]:shadow-[0_20px_50px_rgba(20,18,14,0.07)]"
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_110%,rgba(212,175,55,0.18),transparent_52%)]" />
           <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-primary/65 to-transparent" />
@@ -1058,22 +1057,22 @@ export default function MembershipActivitiesPage() {
           <div className="absolute right-[8%] top-0 h-full w-px skew-x-12 bg-gradient-to-b from-primary/0 via-primary/12 to-primary/0" />
 
           <div className="relative mx-auto max-w-3xl">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-primary/30 bg-primary/[0.055] shadow-[0_0_45px_rgba(212,175,55,0.12)]">
-              <Sparkles className="h-6 w-6 text-primary" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-primary/30 bg-primary/[0.055] shadow-[0_0_45px_rgba(212,175,55,0.12)] [.light_&]:border-[#c5a059]/65 [.light_&]:bg-[#fff9ea]">
+              <Sparkles className="h-6 w-6 text-primary [.light_&]:text-[#8c6719]" />
             </div>
-            <p className="mt-6 text-[10px] uppercase tracking-[0.38em] text-primary">
+            <p className="mt-6 text-[10px] uppercase tracking-[0.38em] text-primary [.light_&]:text-[#8c6719]">
               {t("activities.cta.pretitle")}
             </p>
-            <h2 className="mt-4 font-serif text-3xl font-light text-white sm:text-4xl lg:text-5xl">
+            <h2 className="mt-4 font-serif text-3xl font-light text-white sm:text-4xl lg:text-5xl [.light_&]:text-[#14120e]">
               {t("activities.cta.title")}
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/44 sm:text-base">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/44 sm:text-base [.light_&]:text-[#3c3629]">
               {t("activities.cta.desc")}
             </p>
 
             <a
               href="/membership"
-              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-primary bg-primary px-8 py-3 text-[10px] font-medium uppercase tracking-[0.25em] text-black shadow-[0_16px_45px_rgba(212,175,55,0.18)] transition hover:bg-[#efd477]"
+              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-primary bg-primary px-8 py-3 text-[10px] font-medium uppercase tracking-[0.25em] text-black shadow-[0_16px_45px_rgba(212,175,55,0.18)] transition hover:bg-[#efd477] [.light_&]:border-[#8c6719] [.light_&]:bg-gradient-to-r [.light_&]:from-[#8c6719] [.light_&]:via-[#b5892b] [.light_&]:to-[#8c6719] [.light_&]:text-[#ffffff]"
             >
               {t("activities.cta.btn")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
